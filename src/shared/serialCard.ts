@@ -7,7 +7,7 @@ import type { JumperPin, JumperPosition, SerialCardConfig, SerialCardModel } fro
  *
  * The card is named the same way everywhere — `--serial-card`,
  * `AppSettings.serialCard`, `session.info.serialCard` — and the values are
- * `SerialCardModel`'s, as in 6502-EMULATOR. The jumpers are `--cts` and
+ * `SerialCardModel`'s, as in AC6502-EMULATOR. The jumpers are `--cts` and
  * `--dcd`, `ground` or `cable`. `core/IO/SerialCard.ts` is the hardware; this
  * is what this app offers of it.
  */

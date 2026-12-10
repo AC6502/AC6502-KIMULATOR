@@ -13,7 +13,7 @@
  * **There is no clock switch either.** 1 MHz is the family's standard and the
  * KIM Board is not cleared for 2 MHz, so a button would present 2 MHz as tested
  * and expected. It is a Setting instead, with that said beside it (see
- * `shared/clock.ts`), as in 6502-EMULATOR.
+ * `shared/clock.ts`), as in AC6502-EMULATOR.
  */
 import { computed, ref } from 'vue'
 import {

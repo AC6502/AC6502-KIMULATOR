@@ -65,7 +65,7 @@ shutdown, and a stale one left by a killed process is detected — the `pid` is
 checked — so a client fails with "no running emulator" rather than timing out
 against a dead port.
 
-**`~/.6502-kim`, not `~/.6502`.** That directory belongs to 6502-EMULATOR. The
+**`~/.6502-kim`, not `~/.6502`.** That directory belongs to AC6502-EMULATOR. The
 two are separate applications and a person can perfectly well run both at once;
 sharing a lock would mean the second to start finds it held, or — worse — that
 `6502-kim dbg` attaches to an ACE and reports its registers without either side
