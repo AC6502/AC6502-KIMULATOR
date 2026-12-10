@@ -568,3 +568,4 @@ A bare `data-kim` marks a container that takes only defaults. Call
 
 - [DRIVING.md](DRIVING.md) — driving a real machine from a shell or an agent
 - [DEBUG-PROTOCOL.md](DEBUG-PROTOCOL.md) — stop reasons, and the full debug protocol
+- [../examples/embed.html](../examples/embed.html) — a runnable demo of all of it: the URL API and `postMessage`

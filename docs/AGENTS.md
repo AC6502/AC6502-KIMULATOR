@@ -117,14 +117,30 @@ docs/reference/    source material — see lcd-reference.png
 docs/DEBUG-PROTOCOL.md      the JSON-RPC service, method by method
 docs/DRIVING.md             how to drive the machine from a shell or an agent
 docs/EMBEDDING.md           the embed page's parameters, sizing and postMessage API
+docs/MACHINE.md             what is emulated: the memory map, each part, the pad, the breadboard
+docs/APP.md                 the app's controls and settings
+docs/COMMAND-LINE.md        6502-kim run, dbg and attach
+examples/          runnable worked examples, exercised by CI
+bin/               the 6502-kim CLI entry point
+build/             electron-builder resources (icons, gen-icon.mjs)
+scripts/           dist-win.sh, dist-linux.sh
 ```
+
+Nothing in `core/` or `debug/` imports a browser or Node built-in, which is what
+lets the same engine and the same debug protocol run in a bare Node process, in an
+Electron renderer, and in a browser tab.
 
 Path aliases, in every config: `@core`, `@debug`, `@shared`, `@renderer`, and
 `@` for `src/renderer/src`.
 
 ## Running it
 
+- [Node.js](https://nodejs.org/) v22+
+- [ImageMagick](https://imagemagick.org/) + `iconutil` (macOS) — only needed to regenerate app icons
+
 ```sh
+git clone https://github.com/AC6502/AC6502-KIMULATOR.git
+cd AC6502-KIMULATOR
 npm ci
 npm run typecheck        # vue-tsc over the renderer + tsc over main
 npm test                 # jest, with coverage, over core/debug/host
@@ -142,6 +158,80 @@ is typechecked until somebody builds the CLI, and CI never does.
 `npm run icons` needs ImageMagick 7 (`magick`) and macOS `iconutil`/`sips`. The
 generated `icon.icns`, `icon.ico`, `icon.png` and `icon.iconset/` are tracked, so
 CI never has to run it.
+
+The tests, with coverage, and the worked examples against the real ROMs:
+
+```sh
+npm test
+npm run test:coverage
+bash examples/run-all.sh     # the worked examples, against the real ROMs
+```
+
+The Jest suite covers the emulator core (CPU, RAM, ROM, the PIA, the keypad and
+LCD attachments, the breadboard circuits), the debug layer (session, breakpoints,
+disassembler, snapshots, symbols, the protocol method table and the WebSocket
+implementation), the headless host, the CLI and the embed parameters. Several
+suites boot the real bundled BIOS and KC Monitor rather than a stub, so a
+firmware-facing regression fails them.
+
+## CPU conformance suites
+
+The CPU core is shared with the [6502 Emulator](https://github.com/AC6502/AC6502-EMULATOR)
+project, and is checked against four test suites written by other people, for real
+W65C02S silicon rather than for this emulator. They are the answer to a class of bug
+that hand-written tests are bad at catching: the flag that is right in the nine cases
+someone thought to write down and wrong in the tenth.
+
+```sh
+npm run test:conformance     # fetches what it needs, then runs everything
+npm run fetch:conformance    # just the download
+```
+
+| Suite | What it is |
+| --- | --- |
+| [Tom Harte's ProcessorTests](https://github.com/SingleStepTests/ProcessorTests) (`wdc65c02` v1) | 10,000 generated cases for each of the 254 single-steppable opcodes — initial state, final state, cycle count. 2.54 million cases. |
+| [Klaus Dormann's functional test](https://github.com/Klaus2m5/6502_65C02_functional_tests) | 30 million instructions of 6502 code that checks its own results. Every documented opcode and addressing mode. |
+| Klaus Dormann's 65C02 extended opcodes test | The same, for everything the CMOS part added — including the undefined opcodes. |
+| [Bruce Clark's decimal test](http://www.6502.org/tutorials/decimal_mode.html) | Every pair of bytes added and subtracted in decimal mode, with both carries, against independently predicted results. 131,072 cases each way. |
+| AllSuiteA (HMC-6502) | Fourteen basic instruction-set tests. Narrow, but a fourth independent author. |
+
+Suites are downloaded to `test-suites/`, which is not in the repository — Harte's is
+about a gigabyte. `cc65` is needed for the decimal test, which ships as source
+because which CPU it predicts results for is an assembly-time switch:
+
+```sh
+brew install cc65      # macOS; apt-get install cc65 on Debian/Ubuntu
+```
+
+They run as a separate Jest project (`jest.conformance.cjs`) and a separate CI job,
+so `npm test` stays fast. **Anything that touches `src/core/CPU.ts` should be run
+past `npm run test:conformance` before it is committed, and the same change made in
+the other project** — the two copies of the file are kept byte-identical.
+
+Interrupts are the exception: no suite here covers them. Harte's format cannot
+express one, and Klaus's `6502_interrupt_test` — besides needing an assembler that
+does not run on macOS — is deliberately tolerant about *when* an interrupt arrives,
+so it cannot settle the timing questions anyway. `src/tests/Interrupts.test.ts`
+covers that ground by hand instead: 23 tests over the pushed frame, the stack, the
+masking rules, level-triggered re-entry, nesting and the sampling rule. Its last
+test records the one remaining known divergence — up to one instruction of extra
+interrupt latency when a device raises the line mid-instruction — and explains what
+fixing it would cost.
+
+## Build & Distribution
+
+```sh
+npm run build        # compile TypeScript + bundle renderer
+npm run dist:mac     # dist/ac6502-kimulator-<version>-mac-arm64.dmg (notarized)
+npm run dist:win     # dist/ac6502-kimulator-<version>-win-x64.exe   (needs Wine)
+npm run dist:linux   # AppImage + .deb                             (needs Docker)
+npm run build:web    # output → dist/web/
+npm run icons        # reads build/6502.png, writes build/icon.icns|ico|png
+```
+
+Two entry points land in `dist/web/`: `index.html` (the full emulator) and
+`embed.html` (the [embeddable](EMBEDDING.md) one). Both are deployed together, by
+GitHub Actions, on every push to `main` (workflow: `.github/workflows/deploy.yml`).
 
 ## Project status
 

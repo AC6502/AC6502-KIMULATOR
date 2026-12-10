@@ -15,8 +15,8 @@ npm run test:conformance
 That is Tom Harte's `wdc65c02` ProcessorTests (2.54 million cases), Klaus Dormann's
 functional and 65C02 extended opcodes tests, Bruce Clark's decimal mode test, and
 AllSuiteA. None of them were written for this emulator, which is the point. It takes
-about ten seconds once `test-suites/` has been fetched. See the README's *CPU
-conformance suites* section for setup.
+about ten seconds once `test-suites/` has been fetched. See
+[docs/AGENTS.md](docs/AGENTS.md#cpu-conformance-suites) for setup.
 
 `npm test` does **not** include them. Passing `npm test` is not evidence that a CPU
 change is correct.
