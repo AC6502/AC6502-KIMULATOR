@@ -62,8 +62,8 @@ can be fitted later without reworking the bus. What does not come across is the
 | `../6502-EMULATOR` | Architecture, the CPU, the ACIA, `debug/`, the CLI, the Electron shell, the theme. The port's origin. |
 | `6502-EMULATOR@d8b7882` | `LCDAttachment.ts` and `KeypadAttachment.ts` only. **Nothing else at that commit is trusted.** |
 | `docs/reference/lcd-reference.png` | The LCD panel's visual specification. The renderer it records no longer exists anywhere; this image is all there is. Do not delete it. |
-| `../../Kicad/6502-KIM` | The hardware. `README.md` for the overlay map and the PIA pinout; `Firmware/KC Monitor/` for the ROM and `KC Monitor.asm`. |
-| `../../Assembly/6502-BIOS` | `BIOS.bin`, and `Kernal.asm` / `BIOS.inc` for `KernalInit`, the slot probes and `HW_PRESENT`. |
+| `../../Kicad/AC6502-KIM` | The hardware. `README.md` for the overlay map and the PIA pinout; `Firmware/KC Monitor/` for the ROM and `KC Monitor.asm`. |
+| `../../Assembly/AC6502-BIOS` | `BIOS.bin`, and `Kernal.asm` / `BIOS.inc` for `KernalInit`, the slot probes and `HW_PRESENT`. |
 | `../6502-DOCS` | `docs/reference/keypad-map.md` — the 24 keycodes. `docs/addons/kim.md`. The LED type-in cards. |
 | `../../Kicad/KIM Demo` | The LED latch circuit. |
 | `../bin2woz` | The upload format the Paste box has to accept. |
