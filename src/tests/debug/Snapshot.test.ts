@@ -125,7 +125,7 @@ describe('Snapshot', () => {
 
     it('is not interchangeable with a 6502-EMULATOR snapshot', () => {
       const snapshot = { ...captureSnapshot(machine()), format: '6502-emulator-snapshot' }
-      expect(() => restoreSnapshot(machine(), snapshot)).toThrow(/not a 6502-KIM snapshot/)
+      expect(() => restoreSnapshot(machine(), snapshot)).toThrow(/not an AC6502-KIM snapshot/)
     })
   })
 

@@ -219,7 +219,7 @@ good. RTS is high from reset until `KernalInit` writes `$09`; the bundled KC
 Monitor raises it again above `$C0` unread bytes and lowers it below `$80`, and
 stays clear of the spin by lowering RTS around each byte it sends and going quiet
 above the high mark rather than echoing. BIOS 1.6's and 2.0's BASIC did neither
-until 6502-BIOS `v1.6` and `v2.0.1`. `AppSettings.settingsVersion` 2 marks a file
+until AC6502-BIOS `v1.6` and `v2.0.1`. `AppSettings.settingsVersion` 2 marks a file
 migrated to the new default.
 
 **The serial card is a model with jumpers, and the far end is a peer.**

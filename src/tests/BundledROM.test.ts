@@ -23,7 +23,7 @@ const ROMS = [
   {
     name: 'BIOS.bin',
     bytes: 32768,
-    // 6502-BIOS tag v1.8 (932021a429bf2c9cdc3a9cbd6a974bef9268e183), the 1.x line: 1.7's probes,
+    // AC6502-BIOS tag v1.8 (932021a429bf2c9cdc3a9cbd6a974bef9268e183), the 1.x line: 1.7's probes,
     // plus a GOTO typed at the prompt that runs, the DS1501's Crystal Select bit cleared, and the
     // serial mirror (off at boot, and with no video console on a KIM, nothing to mirror)
     sha256: '0343d53e8f073cd515e67fbfd344641d1a5a35d5f903bbdd69564e97d4a3aa51',
@@ -34,7 +34,7 @@ const ROMS = [
   {
     name: 'KCMonitor.bin',
     bytes: 8192,
-    // 6502-KIM @ b01b5dcda9409385188abab4ec47bed237dac3c0 — KC Monitor v1.1: serial R waits for
+    // AC6502-KIM @ b01b5dcda9409385188abab4ec47bed237dac3c0 — KC Monitor v1.1: serial R waits for
     // the ACIA to take the monitor's last byte before calling the program, so the program's first
     // Chrout no longer overwrites it; with 53cb4e1's RTS scheme and receive ring
     sha256: '4defbbea6dca97fde50c69a5bdd9c584c946b0010003fc2aaa66ba78a1d015a0',

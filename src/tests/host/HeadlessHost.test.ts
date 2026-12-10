@@ -33,7 +33,7 @@ const BOOT_BUDGET = 6_000_000
 /**
  * The paste test's transcripts, with the far end honouring RTS and ignoring it.
  *
- * Captured from the bundled ROMs (BIOS 1.7, KC Monitor v1.1 at 6502-KIM
+ * Captured from the bundled ROMs (BIOS 1.7, KC Monitor v1.1 at AC6502-KIM
  * `b01b5dc`) with the procedure in `pasteInto` below. They moved from 909 and
  * 828 at 1.4.0 for two reasons, neither a lost deposit: the banner reads v1.1,
  * and the boot reaches the monitor at a different cycle (1.7's CF probe skips
@@ -251,7 +251,7 @@ describe('HeadlessHost', () => {
       }
 
       /**
-       * Rollout bug 3, and what it took to fix it (6502-KIM `53cb4e1`).
+       * Rollout bug 3, and what it took to fix it (AC6502-KIM `53cb4e1`).
        *
        * This paste used to lose nine of its twenty lines, identically with flow
        * control on and off, because the monitor took one byte per loop pass and

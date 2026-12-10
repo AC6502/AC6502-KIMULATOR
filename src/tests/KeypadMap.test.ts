@@ -10,7 +10,7 @@
  * whatever the map said.
  *
  * The values were also read against the KC Monitor's own `KeySymTable` and
- * `KeyToHex` in 6502-KIM `Firmware/KC Monitor/KC Monitor.asm`.
+ * `KeyToHex` in AC6502-KIM `Firmware/KC Monitor/KC Monitor.asm`.
  */
 import {
   KEYPAD,

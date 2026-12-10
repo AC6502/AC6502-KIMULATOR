@@ -250,7 +250,7 @@ function validate(snapshot: unknown): Snapshot {
 
   if (candidate.format !== SNAPSHOT_FORMAT) {
     throw new StateError(
-      `snapshot: not a 6502-KIM snapshot (format is ${JSON.stringify(candidate.format)})`
+      `snapshot: not an AC6502-KIM snapshot (format is ${JSON.stringify(candidate.format)})`
     )
   }
   if (candidate.version !== SNAPSHOT_VERSION) {

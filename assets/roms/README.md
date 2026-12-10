@@ -30,7 +30,7 @@ is visible on a KIM: the Kernal at `$A000–$B7FF` and the CP437 character set a
 
 **1.8 is three changes on top of 1.7:**
 
-- **A `GOTO` or `GOSUB` typed at the prompt runs the program** (6502-BIOS issue
+- **A `GOTO` or `GOSUB` typed at the prompt runs the program** (AC6502-BIOS issue
   #3). It used to print `OK` and run nothing.
 - **The RTC probe clears a DS1501's Crystal Select bit** (issue #4). A KIM has no
   RTC, so it doesn't show here.
@@ -67,7 +67,7 @@ the same scheme (see below).
 Its NVRAM save slots need an RTC card, which a KIM doesn't have, so every `Nv*`
 entry returns carry set.
 
-**The KIM stays on BIOS 1.x.** Future updates come only from 6502-BIOS `v1.x`.
+**The KIM stays on BIOS 1.x.** Future updates come only from AC6502-BIOS `v1.x`.
 `BundledROM.test.ts` refuses any other version string.
 
 ## KCMonitor.bin — 8 KB

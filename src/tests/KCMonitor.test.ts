@@ -518,7 +518,7 @@ describe('KC Monitor', () => {
      * waits on TDRE for a bounded time and then drops the byte rather than
      * blocking, and which never touched the command register — so with TIC `00`
      * standing the monitor was not hung so much as mute, still parsing and
-     * inaudible, which from the terminal is the same thing. 6502-KIM `53cb4e1`
+     * inaudible, which from the terminal is the same thing. AC6502-KIM `53cb4e1`
      * gave it the Kernal's scheme (rollout bugs 3 and 4): the command register
      * is the monitor's now, and RTS comes down around every byte it sends.
      */
