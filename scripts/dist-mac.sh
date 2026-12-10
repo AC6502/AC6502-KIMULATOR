@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Build, sign and notarise the macOS dmg (arm64).
+# Build, sign and notarize the macOS dmg (arm64).
 # Prerequisites: a "Developer ID Application" identity in the keychain, and
 # APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID in the environment.
 #
 # Everything here is electron-builder's own flow. The one addition is a patch to
 # @electron/notarize, which a leading-digit product name breaks:
 #
-#   Before notarising, it verifies the signature by running codesign with the
+#   Before notarizing, it verifies the signature by running codesign with the
 #   *bare basename* of the bundle and cwd set to the parent directory. Up to
 #   1.0.10 the bundle was "6502 KIMulator.app", and codesign reads a
 #   leading-digit operand as a PID — so it went looking for process 6502, got
 #   ESRCH, and reported "6502 KIMulator.app: No such process". The build then
-#   died after signing but before notarisation, with a signature that was in
+#   died after signing but before notarization, with a signature that was in
 #   fact perfectly valid.
 #
 #   Prefixing "./" makes the operand unambiguously a path. Verified: bare

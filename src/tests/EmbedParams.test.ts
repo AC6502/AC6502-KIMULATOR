@@ -381,7 +381,7 @@ describe('panels', () => {
     expect(params.warnings).toContainEqual(expect.stringContaining('no panel called "video"'))
   })
 
-  it('shows all four rather than nothing when none of them are recognised', () => {
+  it('shows all four rather than nothing when none of them are recognized', () => {
     // A blank rectangle is indistinguishable from a broken embed.
     const params = parseEmbedParams('?panels=video,sid')
     expect(params.panels).toEqual([...ALL_PANELS])
@@ -533,7 +533,7 @@ describe('pressKeys', () => {
     await pressKeys(
       [0x01, 0x02, 0x03],
       (code) => pressed.push(code),
-      { kps: 1000, cancelled: () => pressed.length >= 2 }
+      { kps: 1000, canceled: () => pressed.length >= 2 }
     )
     expect(pressed).toEqual([0x01, 0x02])
   })

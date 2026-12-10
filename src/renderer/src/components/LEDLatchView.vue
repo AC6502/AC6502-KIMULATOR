@@ -53,7 +53,7 @@ const hex = computed(() => readout(byte.value))
 /*
   A 5 mm red LED on a breadboard: dark and slightly translucent when off, and
   when lit, bright in the middle with the light spilling past the rim. The glow
-  is what makes a running program legible at a glance — a flat colour change
+  is what makes a running program legible at a glance — a flat color change
   reads as a checkbox, not as a lamp.
 */
 .lamp {

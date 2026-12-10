@@ -31,7 +31,7 @@ const KC_MONITOR = new Uint8Array(readFileSync(join(ROOT, 'assets/roms/KCMonitor
 const BOOT_BUDGET = 6_000_000
 
 /**
- * The paste test's transcripts, with the far end honouring RTS and ignoring it.
+ * The paste test's transcripts, with the far end honoring RTS and ignoring it.
  *
  * Captured from the bundled ROMs (BIOS 1.7, KC Monitor v1.1 at AC6502-KIM
  * `b01b5dc`) with the procedure in `pasteInto` below. They moved from 909 and

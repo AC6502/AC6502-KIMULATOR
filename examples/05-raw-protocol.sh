@@ -16,7 +16,7 @@ start_emulator --pause
 
 # A running emulator publishes where to reach it, so a client needs no
 # configuration. ~/.6502-kim/session.json is 0600 — it holds the token that
-# authorises driving the machine.
+# authorizes driving the machine.
 #
 # Not ~/.6502/session.json: that one belongs to AC6502-EMULATOR, both are expected
 # on the same machine, and a client that found the wrong one would be driving an

@@ -17,7 +17,7 @@
 #   bra              80 F0
 #
 # Two things about the latch are the point of the exercise, and both are
-# hardware behaviour rather than convenience: a write lights the lamps, and a
+# hardware behavior rather than convenience: a write lights the lamps, and a
 # read comes back as open bus.
 
 source "$(dirname "$0")/lib.sh"

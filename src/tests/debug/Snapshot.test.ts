@@ -412,7 +412,7 @@ describe('Snapshot', () => {
       expect(wire(captureSnapshot(restored)).bus).toBe(0x5a)
     })
 
-    // A snapshot saved before the bus was modelled has no `bus`. It restores as
+    // A snapshot saved before the bus was modeled has no `bus`. It restores as
     // 0, which nothing running can see: the first bus access replaces it.
     it('restores a snapshot without one, as 0', () => {
       const { bus: _bus, ...older } = wire(captureSnapshot(machine()))

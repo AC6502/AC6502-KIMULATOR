@@ -79,7 +79,7 @@ export interface PressOptions {
   /** Keys per second. */
   kps?: number
   /** Asked before each press; true abandons the rest of the sequence. */
-  cancelled?: () => boolean
+  canceled?: () => boolean
 }
 
 /** One sequence at a time, against one pad. */
@@ -105,7 +105,7 @@ export function createKeyer(press: (code: number) => void): Keyer {
   return {
     async play(codes: readonly number[], kps?: number): Promise<void> {
       const mine = ++token
-      await pressKeys(codes, press, { kps, cancelled: () => mine !== token })
+      await pressKeys(codes, press, { kps, canceled: () => mine !== token })
     },
     cancel(): void {
       token++
@@ -126,11 +126,11 @@ export async function pressKeys(
   press: (code: number) => void,
   options: PressOptions = {}
 ): Promise<void> {
-  const { kps = DEFAULT_KEYS_PER_SECOND, cancelled } = options
+  const { kps = DEFAULT_KEYS_PER_SECOND, canceled } = options
   const gap = 1000 / (kps > 0 ? kps : DEFAULT_KEYS_PER_SECOND)
 
   for (let i = 0; i < codes.length; i++) {
-    if (cancelled?.()) return
+    if (canceled?.()) return
     press(codes[i]!)
     if (i < codes.length - 1) await sleep(gap)
   }

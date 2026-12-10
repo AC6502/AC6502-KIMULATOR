@@ -33,7 +33,7 @@ before an instruction's final cycle, so CLI, SEI and PLP — which write I in th
 cycle — decide against the mask from *before* they ran, while RTI does not. One
 divergence is left and is documented in the final test: the sampling *moment* is
 still instruction decode rather than the penultimate cycle, worth up to one
-instruction of extra latency. That test pins current behaviour on purpose; if you
+instruction of extra latency. That test pins current behavior on purpose; if you
 fix it, that test is what should change, and read its comment first — the fix has
 snapshot-format and debugger-stepping consequences.
 
@@ -53,7 +53,7 @@ differs in a comment about how each machine counts cycles.
 The suites above disagree with each other in places, and secondary opcode tables
 found online are frequently wrong about the CMOS part — that is how a 5-cycle
 `BBR`/`BBS` and an NMOS decimal `SBC` both survived in here for a long time. When
-fixing or documenting CPU behaviour, cite what the claim rests on in the code
+fixing or documenting CPU behavior, cite what the claim rests on in the code
 comment: the data sheet's table and note numbers, or the suite whose cases pin it.
 "A published table says 5" is not a source; a suite where all 10,000 cases say 6,
 with a bus trace that explains why, is.

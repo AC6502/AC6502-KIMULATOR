@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * The 24-key pad on the Keypad Helper, laid out and coloured like the real one.
+ * The 24-key pad on the Keypad Helper, laid out and colored like the real one.
  *
  * Every cap comes out of `KeypadMap`, by way of `keypad/layout.ts` — the
  * position, the legend, and the encoder code the PIA actually sees. Nothing here
@@ -125,7 +125,7 @@ const ARROW_ICONS: Readonly<Record<Arrow, Component>> = {
   /*
     A length, not a percentage. `gap: 4%` resolved against the grid's own box in
     each axis, and the grid is half as wide again as it is tall — so the rows sat
-    fifty per cent further apart than the columns, on a pad whose caps are
+    fifty percent further apart than the columns, on a pad whose caps are
     square and evenly spaced. One length makes both gaps the same, and the same
     as the gap between the pad and the display above it.
   */

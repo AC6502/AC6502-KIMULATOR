@@ -8,7 +8,7 @@ import type { DeviceState } from '../../DeviceState'
  * The encoder converts a key press into a 5-bit code (PA0–PA4) that appears on the PIA
  * port.  Bits 5–7 are never driven by the keypad and always read as 0 when data is present.
  *
- * Behaviour mirrors the MM74C922 on the Keypad Helper, extended to 24 keys with a 74HC00:
+ * Behavior mirrors the MM74C922 on the Keypad Helper, extended to 24 keys with a 74HC00:
  * - On key press  → the 5-bit keypad code is latched and a CA1/CB1 interrupt is asserted
  * - On port read  → the latched code is returned on bits 0–4 (bits 5–7 = 0)
  * - clearInterrupts → clears the interrupt and the data-ready latch

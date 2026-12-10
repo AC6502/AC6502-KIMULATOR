@@ -76,7 +76,7 @@ export const KEY_FACES: readonly KeyFace[] = KEYPAD.map(face)
  * keypad is the one distortion you notice immediately, because the caps are
  * square on the real thing. The letterboxing is arithmetic in container units
  * rather than an `aspect-ratio`: a grid whose only sizing is a ratio and a pair
- * of max-* constraints has nothing to compute a size *from* inside a centring
+ * of max-* constraints has nothing to compute a size *from* inside a centering
  * flex box — the buttons have no intrinsic size either — so it collapses to
  * nothing. `cqw`/`cqh` are absolute lengths, so unlike percentages they can be
  * compared across the two axes.

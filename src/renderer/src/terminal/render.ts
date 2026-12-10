@@ -37,7 +37,7 @@ export const BACKGROUND: RGB = [0, 0, 0]
 export type RGB = readonly [number, number, number]
 
 /**
- * A colour as one word in the layout `ImageData` uses.
+ * A color as one word in the layout `ImageData` uses.
  *
  * `ImageData` is bytes in RGBA order, so the word a `Uint32Array` view over it
  * needs depends on the machine. Probed once rather than assumed: every platform

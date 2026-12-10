@@ -266,7 +266,7 @@ onMounted(async () => {
   else note('no Keypad Card ROM loaded — the machine has no firmware to reset into')
 
   // 2. Re-read the reset vector now the card's image is in, rather than the
-  //    uninitialised address the CPU reset to when the machine was constructed.
+  //    uninitialized address the CPU reset to when the machine was constructed.
   store.resetCPU()
 
   // 3. Binaries. After the reset, not before — a reset does not clear RAM, but a
@@ -546,7 +546,7 @@ onUnmounted(() => {
 }
 
 /*
-  The gaps between the panels are the dividers — the container's colour showing
+  The gaps between the panels are the dividers — the container's color showing
   through, exactly as in App.vue.
 */
 .panels {
@@ -640,7 +640,7 @@ onUnmounted(() => {
 
 /*
   The same prompt, out of the way. Pinned to the top-left over a running machine
-  rather than centred over a dimmed one — top-*left* because the LCD and the pad
+  rather than centered over a dimmed one — top-*left* because the LCD and the pad
   sit on the right and each carries a focus badge in its own corner, which this
   would otherwise land on.
 */

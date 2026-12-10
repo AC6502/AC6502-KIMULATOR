@@ -34,7 +34,7 @@ describe('the keypad panel’s layout', () => {
     expect(left.hex).toBe('$00')
   })
 
-  describe('colouring', () => {
+  describe('coloring', () => {
     it('makes the sixteen keys with a hex value black on white', () => {
       const hex = KEY_FACES.filter((face) => face.kind === 'hex')
 

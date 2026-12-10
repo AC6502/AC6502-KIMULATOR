@@ -109,7 +109,7 @@ notifications — they run, and nothing is returned, not even on failure.
 
 The desktop app opens a listening socket, so this is not optional.
 
-| Guard | Behaviour |
+| Guard | Behavior |
 |---|---|
 | Bind address | `127.0.0.1` unless `--debug-host` says otherwise |
 | Token | Generated per session, published in the lock file. Required on any non-loopback bind; optional from loopback, where anything that could read the token could equally attach a debugger to the process |
@@ -248,7 +248,7 @@ returning immediately, so run-to-cursor inside a loop does something useful. It
 removes its temporary breakpoint however it exits.
 
 `step over` and `step out` track call depth across `JSR` and `RTS`/`RTI`. Hand-rolled
-stack manipulation can desynchronise that, so they are bounded and report a
+stack manipulation can desynchronize that, so they are bounded and report a
 `trap` rather than hanging.
 
 **Turbo is worth knowing about on this machine in particular.** `LcdInit` runs
@@ -414,7 +414,7 @@ and what the KC Monitor's serial monitor ends a line on.
 Input is paced at the serial line rate, measured in emulated cycles — so it lands
 at the same point in the program whatever speed the host runs at.
 
-`flowControl` is whether serial input honours RTS/CTS flow control. It is `true`
+`flowControl` is whether serial input honors RTS/CTS flow control. It is `true`
 unless `6502-kim run --peer-rts ignore` (or the older `--no-flow-control`),
 `session.config` or the app's Settings turned it off. `session.config` can set it on a headless host; the app refuses
 (`NOT_SUPPORTED`), because its Settings panel owns the setting. With it on, while
@@ -500,7 +500,7 @@ simply gone. Keying into a paused machine is refused rather than hanging.
 
 `keypad.map` returns `code`, `label`, `glyph`, `value?`, `row` and `col` for all
 24 keys. The eight without a `value` are the command keys — `ESC INS PGUP ▲ DEL
-PGDN ◄ ►` — which is also what the panel colours by.
+PGDN ◄ ►` — which is also what the panel colors by.
 
 ### lcd
 

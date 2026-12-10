@@ -13,7 +13,7 @@ import { useMachine } from '@/composables/useMachine'
  * What is *fitted* is read back off the machine rather than from a remembered
  * selection. The machine is the thing being described, and after a rebuild it is
  * the only thing that knows what actually went in: an id from a settings file
- * this build does not recognise leaves the breadboard empty, and the panel should then
+ * this build does not recognize leaves the breadboard empty, and the panel should then
  * say empty rather than name a circuit that is not there.
  */
 export function useBreadboard() {

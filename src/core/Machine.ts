@@ -36,7 +36,7 @@ export type SlotConfig = Partial<Record<SlotName, IO>>
  * The serial card a machine is built with when nothing names one: the Serial
  * Card, with `CTS EN` at ground, where every board has it. Its DCD and DSR are
  * tied to ground, so this is the machine as it was before cards and jumpers
- * were modelled.
+ * were modeled.
  */
 export const DEFAULT_SERIAL_CARD: SerialCardConfig = {
   card: 'standard',

@@ -146,7 +146,7 @@ function spaceOffset(params: Params, space: MemorySpace, resolve?: (n: string) =
 }
 
 //
-// Serialisation
+// Serialization
 //
 
 function flagsOf(status: number): Record<string, boolean> {

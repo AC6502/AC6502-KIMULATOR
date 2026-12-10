@@ -133,7 +133,7 @@ export function parseDuration(text: string, label: string): number {
  * `--breadboard led-latch` — which circuit is wired to the bus at `$9400`.
  *
  * Checked against the registry here rather than left to the machine, which
- * leaves the breadboard empty for an id it does not recognise. That is right for a
+ * leaves the breadboard empty for an id it does not recognize. That is right for a
  * settings file written by a later version and wrong for a command line: a typo
  * should be a message in the terminal, not a run that quietly proves nothing.
  */
@@ -164,9 +164,9 @@ export function breadboardFlag(values: { breadboard?: string; accessory?: string
  * running, for one release. The value says nothing.
  */
 export function parseSerialFlow(text: string, label: string): boolean {
-  const normalised = text.trim().toLowerCase()
-  if (normalised === 'rtscts') return true
-  if (normalised === 'none') return false
+  const normalized = text.trim().toLowerCase()
+  if (normalized === 'rtscts') return true
+  if (normalized === 'none') return false
   throw new UsageError(`${label}: expected rtscts or none, got "${text}"`)
 }
 
@@ -176,14 +176,14 @@ export const SERIAL_FLOW_DEPRECATED =
   'and the card\'s CTS EN jumper decides whether the port\'s CTS can stop it (--cts cable)'
 
 /**
- * Whether the far end of the console honours the machine's RTS:
+ * Whether the far end of the console honors the machine's RTS:
  * `--peer-rts honour|ignore`, or the older `--flow-control` /
  * `--no-flow-control`, which say the same and are deprecated in 1.2 but still
  * work. Undefined when none was given, so a caller can fall back to its default
  * (honour) or, in the app, to the saved setting.
  *
  * This is the console, the Paste box or a pipe, never a real port: a real
- * device honours RTS or not by itself.
+ * device honors RTS or not by itself.
  */
 export function parseFlowControlFlags(values: {
   'flow-control'?: boolean
@@ -198,22 +198,22 @@ export function parseFlowControlFlags(values: {
   const text = values['peer-rts']
   if (text === undefined) return legacy
 
-  const normalised = text.trim().toLowerCase()
-  const honours =
-    normalised === 'honour' || normalised === 'honor'
+  const normalized = text.trim().toLowerCase()
+  const honors =
+    normalized === 'honour' || normalized === 'honor'
       ? true
-      : normalised === 'ignore'
+      : normalized === 'ignore'
         ? false
         : null
-  if (honours === null) {
+  if (honors === null) {
     throw new UsageError(`--peer-rts: expected "honour" or "ignore", got "${text}"`)
   }
-  if (legacy !== undefined && legacy !== honours) {
+  if (legacy !== undefined && legacy !== honors) {
     throw new UsageError(
-      `--peer-rts ${normalised} and --${legacy ? '' : 'no-'}flow-control say opposite things`
+      `--peer-rts ${normalized} and --${legacy ? '' : 'no-'}flow-control say opposite things`
     )
   }
-  return honours
+  return honors
 }
 
 /**

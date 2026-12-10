@@ -51,7 +51,7 @@ function onSelect(event: Event): void {
     class="flex min-h-0 min-w-0 flex-col overflow-hidden bg-neutral-900"
     aria-label="Breadboard"
   >
-    <!-- The circuit first and the selector under it, centred.
+    <!-- The circuit first and the selector under it, centered.
 
          The breadboard is a panel about what is plugged in, so what is plugged in gets
          the panel; the dropdown is how you change it, which is a thing you do

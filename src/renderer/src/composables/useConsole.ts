@@ -86,22 +86,22 @@ function createConsole(): Console {
     for (const byte of bytes) machine.onReceive(byte & 0xff)
   }
 
-  let cancelled = false
+  let canceled = false
 
   async function queue(data: Uint8Array, baudRate = DEFAULT_SERIAL_CONFIG.baudRate): Promise<void> {
     if (!store.machine?.acia()) return
-    cancelled = false
+    canceled = false
 
     const perTick = Math.max(1, Math.round((baudRate / BITS_PER_BYTE) * (TICK_MS / 1000)))
 
-    for (let i = 0; i < data.length && !cancelled; i += perTick) {
+    for (let i = 0; i < data.length && !canceled; i += perTick) {
       send(data.subarray(i, Math.min(i + perTick, data.length)))
       await sleep(TICK_MS)
     }
   }
 
   function cancel(): void {
-    cancelled = true
+    canceled = true
   }
 
   return { buffer, revision, send, queue, cancel, clear }

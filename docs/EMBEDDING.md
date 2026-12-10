@@ -71,7 +71,7 @@ See [Inline payloads](#inline-payloads-the-64-suffix).
 `0x0800` or plain decimal — and must land in RAM, which ends at `$7FFF`.
 
 **Nothing here is fatal.** A malformed value falls back to its default and logs a
-warning to the console and to a dismissible banner in the frame; an unrecognised
+warning to the console and to a dismissible banner in the frame; an unrecognized
 parameter is ignored outright. That is deliberate: if you pin an emulator version
 and later start passing a parameter that version has never heard of, you get a
 working emulator, not a blank frame.
@@ -111,8 +111,8 @@ frame shows:
 ```
 
 They come back in layout order however you write them, so the panels sit the way
-they sit on the bench. A name it does not recognise is dropped with a warning; a
-list where *nothing* is recognised shows all four, because a blank rectangle is
+they sit on the bench. A name it does not recognize is dropped with a warning; a
+list where *nothing* is recognized shows all four, because a blank rectangle is
 indistinguishable from a broken embed.
 
 `panels=` says what the frame *has*, not what is on the screen at this moment:
@@ -321,7 +321,7 @@ what `keyboard=auto` means:
 
 A frame built with `serialcard=0` has no ACIA, so there is nowhere for a byte to
 arrive: the board is refused, the toggle is not drawn, and `keyboard=1` on such a
-frame is reported as a warning rather than honoured.
+frame is reported as a warning rather than honored.
 
 `auto` is read once, when the frame loads. A reader who closes the board keeps it
 closed, and a tablet that has a keyboard attached to it mid-session is answered

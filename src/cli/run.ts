@@ -105,7 +105,7 @@ Notes
   that launch only: they show up in the panel, and nothing is written to your
   saved settings. Without --peer-rts the app uses its saved setting.
 
-  The console honours the machine's RTS by default, as a terminal set up for
+  The console honors the machine's RTS by default, as a terminal set up for
   the board does: while the machine holds the ACIA's RTS high, input waits
   (nothing is dropped) and resumes when RTS drops. RTS is high from reset until
   KernalInit programs the ACIA, so input sent early waits for it; after that
@@ -498,7 +498,7 @@ function attachStdin(host: HeadlessHost): () => void {
   if (stdin.isTTY) stdin.setRawMode?.(true)
 
   const onData = (chunk: Buffer): void => {
-    // Ctrl-C never reaches the signal handler in raw mode; honour it here.
+    // Ctrl-C never reaches the signal handler in raw mode; honor it here.
     if (stdin.isTTY && chunk.includes(0x03)) {
       host.stop('stopped')
       return

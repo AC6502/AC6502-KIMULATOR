@@ -49,7 +49,7 @@ export const DOT_LIT = '#101B04'
  * Roughly 30%, from the reference: scanning across a character row, the dark
  * runs take up around two thirds to three quarters of each pitch and the gaps
  * the rest. Not the 20% that was guessed from looking, and the difference is
- * the difference between a display and a chequerboard — at 20% the unlit dots
+ * the difference between a display and a checkerboard — at 20% the unlit dots
  * nearly touch and blank cells read as solid blocks, where at 30% each dot has
  * backlight visible all round it.
  *

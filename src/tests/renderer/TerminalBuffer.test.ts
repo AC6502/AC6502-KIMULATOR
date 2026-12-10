@@ -1,7 +1,7 @@
 import { TerminalBuffer, TERMINAL_COLS, TERMINAL_ROWS } from '../../renderer/src/terminal/TerminalBuffer'
 
 /**
- * The terminal's control-code handling, which is the whole of its behaviour —
+ * The terminal's control-code handling, which is the whole of its behavior —
  * everything else about the panel is a canvas.
  *
  * The KC Monitor's `SerEcho` maps a CR to CR + LF on the way out, so the pair is

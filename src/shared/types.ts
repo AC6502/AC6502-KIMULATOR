@@ -134,7 +134,7 @@ export interface AppSettings {
    * `core/breadboard/registry` — null for an empty breadboard, which is what a KIM is
    * without a breadboard plugged into it.
    *
-   * An id this build does not recognise leaves io6 vacant rather than failing
+   * An id this build does not recognize leaves io6 vacant rather than failing
    * the boot: a settings file written by a later version should give you a
    * machine you can still use.
    */
@@ -150,13 +150,13 @@ export interface AppSettings {
    */
   serialCardConfig: SerialCardConfig
   /**
-   * Whether the far end honours the machine's RTS (`--peer-rts`, and the
+   * Whether the far end honors the machine's RTS (`--peer-rts`, and the
    * older `--[no-]flow-control`): input from the terminal panel, its Paste box
    * and a host port waits while RTS is high. On by default, as a terminal set
    * up for the board is.
    *
    * Also holds bytes a real port has already delivered, which a device that
-   * honours RTS itself sent before it saw RTS rise.
+   * honors RTS itself sent before it saw RTS rise.
    */
   flowControl: boolean
   /**

@@ -107,7 +107,7 @@ describe('character generator', () => {
 })
 
 describe('screen', () => {
-  it('is a 320 x 240 raster with the characters centred in it', () => {
+  it('is a 320 x 240 raster with the characters centered in it', () => {
     expect(TEXT_WIDTH).toBe(TERMINAL_COLS * GLYPH_WIDTH)
     expect(TEXT_HEIGHT).toBe(TERMINAL_ROWS * GLYPH_HEIGHT)
     // The overscan: the raster is wider and taller than the text it carries.
@@ -136,7 +136,7 @@ describe('screen', () => {
     }
   })
 
-  it('puts a glyph in its cell, in the terminal colours', () => {
+  it('puts a glyph in its cell, in the terminal colors', () => {
     const { at } = render(screenOf('A'))
 
     // Row 4 of an A is its crossbar: five lit pixels and then the gap column.

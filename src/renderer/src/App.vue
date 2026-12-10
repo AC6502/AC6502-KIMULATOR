@@ -61,8 +61,8 @@ onMounted(async () => {
 
 <template>
   <!--
-    The gaps between the panels are the dividers — the container's colour showing
-    through. There is no padding around the outside on purpose: that drew a grey
+    The gaps between the panels are the dividers — the container's color showing
+    through. There is no padding around the outside on purpose: that drew a gray
     hairline down the window's left and right edges, which reads as a rendering
     fault rather than as a division between two panels.
   -->

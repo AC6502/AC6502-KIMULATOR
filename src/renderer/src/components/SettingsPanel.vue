@@ -7,7 +7,7 @@
  * both change the machine's *shape* — which is why they rebuild it rather than
  * poking the one on the bench. You cannot fit a card with the power on.
  *
- * The Keypad Card ROM lives here rather than on the toolbar, and is labelled for
+ * The Keypad Card ROM lives here rather than on the toolbar, and is labeled for
  * what it is. It is how a freshly built `KC Monitor.bin` gets tried without
  * burning an AT28C64 — but it is changing the machine's own firmware, not
  * slotting in a cartridge, and it should sit where you have to mean it.
@@ -268,7 +268,7 @@ async function toggleCli(): Promise<void> {
   cliStatus.value = await window.api!.cli.status()
 }
 
-// ── Initialisation ────────────────────────────────────────────────────────────
+// ── Initialization ────────────────────────────────────────────────────────────
 
 let offDebugStatus: (() => void) | undefined
 
@@ -561,7 +561,7 @@ onUnmounted(() => {
 
         <label class="toggle-row">
           <input type="checkbox" :checked="store.flowControl" @change="toggleFlowControl" />
-          <span>Terminal honours RTS</span>
+          <span>Terminal honors RTS</span>
         </label>
 
         <p class="hint">

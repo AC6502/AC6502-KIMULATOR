@@ -70,7 +70,7 @@ export function useNarrowLayout(options: NarrowLayoutOptions = {}): {
   // always drawn left to right in layout order however the caller listed them.
   const wanted = options.views
   const views = wanted ? ALL_VIEWS.filter((v) => wanted.includes(v)) : [...ALL_VIEWS]
-  // A caller that asked for nothing recognisable still gets a window, for the
+  // A caller that asked for nothing recognizable still gets a window, for the
   // same reason `panels=` falls back to all four: a blank rectangle is
   // indistinguishable from a broken embed.
   if (views.length === 0) views.push(...ALL_VIEWS)

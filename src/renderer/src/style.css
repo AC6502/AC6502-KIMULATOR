@@ -37,7 +37,7 @@ body {
   to one and the pad's are two to three, so a tall column grows the pad and not
   the display and you end up with an enormous keypad under a modest screen —
   which is not a thing you could pick up. Both stop here instead, and their
-  panels centre what is left.
+  panels center what is left.
 
   Read by LCDPanel's `.lcd-cap` and by `GRID_STYLE` in `keypad/layout.ts`.
 */
@@ -52,7 +52,7 @@ body {
     so a keypad drawn tighter than it sits under the display would be two
     different claims about the same card.
 
-    Four per cent of the card's width, so it scales with the face rather than
+    Four percent of the card's width, so it scales with the face rather than
     with the window. `--lcd-width` is what the display actually measured — see
     LCDPanel — and `--panel-width` is the nominal width before it has drawn.
   */

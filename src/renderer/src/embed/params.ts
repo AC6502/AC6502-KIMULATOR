@@ -403,7 +403,7 @@ export function parseEmbedParams(search: string | URLSearchParams = ''): EmbedPa
  * drawn as a third of the frame that does nothing when you press it. Silently
  * when the author did not ask for it; with a warning when they did, because
  * `serialcard=0&keyboard=1` is two instructions that contradict each other and
- * the second one is the one that cannot be honoured.
+ * the second one is the one that cannot be honored.
  */
 function readKeyboard(
   query: URLSearchParams,
@@ -506,7 +506,7 @@ const PANEL_ALIASES: Readonly<Record<string, PanelName>> = {
  * driven, the ACIA still transmits, and the latch still lights lamps nobody can
  * see — the machine on a KIM is not assembled out of its panels.
  *
- * A list naming nothing recognisable falls back to all four rather than to an
+ * A list naming nothing recognizable falls back to all four rather than to an
  * empty frame: a blank rectangle is indistinguishable from a broken embed.
  */
 function readPanels(query: URLSearchParams, warnings: string[]): PanelName[] {
@@ -525,7 +525,7 @@ function readPanels(query: URLSearchParams, warnings: string[]): PanelName[] {
   }
 
   if (wanted.size === 0) {
-    warnings.push('panels: nothing recognised — showing all four.')
+    warnings.push('panels: nothing recognized — showing all four.')
     return [...ALL_PANELS]
   }
   // Layout order, not the order they were written: the panels stand for parts of

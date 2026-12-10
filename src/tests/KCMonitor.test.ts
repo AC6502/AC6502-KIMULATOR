@@ -163,7 +163,7 @@ describe('KC Monitor', () => {
     })
 
     /**
-     * The half of the old behaviour that actually bit: a line typed at the
+     * The half of the old behavior that actually bit: a line typed at the
      * splash sat in the RX ring and was parsed once the pad opened the gate,
      * so a deposit could land long after it was typed, with nothing echoed to
      * say it had arrived. The gate discards both inputs on the way through.

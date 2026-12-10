@@ -2,7 +2,7 @@
 /**
  * The 16 × 2 HD44780 on the Keypad LCD Helper, drawn as a real dot-matrix panel.
  *
- * The drawing itself — the colours, the dot geometry, the bezel, and the
+ * The drawing itself — the colors, the dot geometry, the bezel, and the
  * reasoning behind every number in it — is in `lcd/render.ts`, so it can be
  * pointed at a real pixel buffer and compared against
  * `docs/reference/lcd-reference.png` without a window. What is left here is the
@@ -13,7 +13,7 @@
  *
  * Width first, height derived — not a share of a column. The character area is
  * about four and a half times wider than it is tall, so a panel handed a column
- * to fill centred the display and left a band of empty panel above and below it
+ * to fill centered the display and left a band of empty panel above and below it
  * at every window size. The pad underneath grows into that height instead; it
  * is letterboxed to its own proportions, so it uses what it is given rather than
  * stretching. Double-clicking to expand is the one case that still fills a box,
@@ -201,7 +201,7 @@ const title = computed(() =>
   the window for two lines of text and leaves the pad with nothing. It is also
   simply wrong about the object: this is a part with a size, not something that
   grows to fill whatever it is put in. Past the cap the panel stays put and its
-  region centres it.
+  region centers it.
 
   `--panel-width` and not a number of its own: the pad is held to the same
   width, because the two of them are one card.

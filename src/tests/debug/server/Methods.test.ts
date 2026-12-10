@@ -19,7 +19,7 @@ import type { DebugTarget, SerialRead } from '../../../debug/server/DebugTarget'
  * A target with no sockets and no filesystem.
  *
  * The method table is the whole protocol surface, so testing it directly —
- * rather than through HTTP — is where the behaviour actually gets covered.
+ * rather than through HTTP — is where the behavior actually gets covered.
  */
 function target(options: { console?: 'serial' | 'keypad'; serial?: boolean } = {}): {
   target: DebugTarget
@@ -1184,7 +1184,7 @@ describe('keypad', () => {
 
     expect(map.keys).toHaveLength(24)
     expect(map.keys.find((k) => k.label === '0')).toMatchObject({ code: 0x0a, value: 0x00 })
-    // The eight command keys have no value, which is what the panel colours by.
+    // The eight command keys have no value, which is what the panel colors by.
     expect(map.keys.filter((k) => k.value === undefined)).toHaveLength(8)
   })
 })

@@ -7,7 +7,7 @@
  * PA0–PA4. So the mapping cases below press codes rather than HID IDs, and the
  * "is this key on the pad" question moved with the table — see KeypadMap.test.ts.
  *
- * What did not change is the behaviour under test, which is the point: OE gates
+ * What did not change is the behavior under test, which is the point: OE gates
  * the bus, DA is independent of OE, releases are ignored, and a read through
  * clearInterrupts empties the latch.
  */
@@ -136,7 +136,7 @@ describe('KeypadAttachment', () => {
   })
 
   // ---------------------------------------------------------------------------
-  describe('Interrupt behaviour (Port A)', () => {
+  describe('Interrupt behavior (Port A)', () => {
     it('should assert CA1 after a key press', () => {
       keypadA.press(0x01)
       expect(keypadA.hasCA1Interrupt()).toBe(true)
@@ -169,7 +169,7 @@ describe('KeypadAttachment', () => {
   })
 
   // ---------------------------------------------------------------------------
-  describe('Interrupt behaviour (Port B)', () => {
+  describe('Interrupt behavior (Port B)', () => {
     it('should assert CB1 after a key press', () => {
       keypadB.press(0x01)
       expect(keypadB.hasCB1Interrupt()).toBe(true)

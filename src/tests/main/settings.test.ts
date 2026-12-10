@@ -181,11 +181,11 @@ describe('SettingsService', () => {
     })
 
     /**
-     * The behaviour, not just the fields. 1.1.2's machine had CTS, DCD and DSR
+     * The behavior, not just the fields. 1.1.2's machine had CTS, DCD and DSR
      * hardwired asserted: nothing the far end did could reach them. The
      * migrated machine is the Serial Card with `CTS EN` at ground and DCD and
      * DSR tied off, so a far end dropping every line it has changes nothing at
-     * all — and the far end honours RTS exactly as the file said.
+     * all — and the far end honors RTS exactly as the file said.
      */
     it('builds a machine that behaves as 1.1.2\'s did, whatever the far end does', () => {
       for (const flowControl of [true, false]) {
@@ -201,7 +201,7 @@ describe('SettingsService', () => {
         expect(machine.read(0x9001) & 0x60).toBe(0) // DCD and DSR read low, as they always did
         expect(machine.flowControl).toBe(flowControl)
 
-        // RTS raised: the far end holds its bytes exactly when it honours RTS.
+        // RTS raised: the far end holds its bytes exactly when it honors RTS.
         machine.write(0x9002, 0x01)
         expect(machine.serialReady).toBe(!flowControl)
         rmSync(settingsFile)

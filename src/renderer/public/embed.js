@@ -10,7 +10,7 @@
  *
  * Every `data-kim-<name>` attribute becomes the `<name>` URL parameter, with no
  * list of known names anywhere in here. That is on purpose: the emulator ignores
- * parameters it does not recognise, so a loader that forwards everything stays
+ * parameters it does not recognize, so a loader that forwards everything stays
  * useful against a version of the emulator newer than itself.
  *
  * The prefix is `data-kim-` rather than AC6502-EMULATOR's `data-6502-`, and the

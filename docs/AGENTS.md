@@ -82,7 +82,7 @@ copied in and never edited here. See [../assets/roms/README.md](../assets/roms/R
 for the commit each was taken from; `BundledROM.test.ts` holds the two copies of
 each to that record.
 
-**Hardware behaviour, not convenient behaviour.** The keypad encoder ignores key
+**Hardware behavior, not convenient behavior.** The keypad encoder ignores key
 releases because the 74C922 does. The LED latch reads back open bus because a
 74HC373 has no read strobe — and that is what keeps the BIOS's `ProbeGPIO` from
 mistaking it for a VIA. Open bus, there and in every empty slot, is the last byte
@@ -201,14 +201,14 @@ new Machine and a new Session rather than mutating one. That is why
 holding the old Session would be answering a debug client about a machine that
 is no longer on the bench.
 
-`usePaste` no longer synthesises key presses the way the ACE's did — there is no
-matrix keyboard to synthesise them on. It feeds bytes to the ACIA paced at the
+`usePaste` no longer synthesizes key presses the way the ACE's did — there is no
+matrix keyboard to synthesize them on. It feeds bytes to the ACIA paced at the
 line rate, which is why it takes `bin2woz` output for free: those are Wozmon
 deposit lines, and the machine cannot tell them from someone typing quickly.
 
 **Serial flow control is a setting, on by default** (`AppSettings.flowControl`,
 `--peer-rts`, formerly `--no-flow-control`, `session.info.flowControl`): whether
-the far end of the cable honours RTS. `Machine.flowControl` sets it on the ACIA; `ACIA.readyToReceive` and
+the far end of the cable honors RTS. `Machine.flowControl` sets it on the ACIA; `ACIA.readyToReceive` and
 `Machine.serialReady` say whether input would be held, and `SerialConsole.pump`
 sends nothing while it would. `ACIA.ts` and its test are byte-identical with
 AC6502-EMULATOR's: an R6551 whose receiver, transmitter and interrupts are off until
@@ -315,7 +315,7 @@ should stay round. The reference is a blurred photograph of a screen; it can say
 "about a third", and a constant with more digits in it than that is reading its
 own noise rather than the hardware.
 
-The colours were already right: the reference's unlit dots sample at #8DA93D
+The colors were already right: the reference's unlit dots sample at #8DA93D
 against the spec's #8AA33B, and the ratio to the backlight comes out at 80%,
 matching the 0.80 the build plan recorded. Its *lit* pixels sample far brighter
 than #101B04, which is the blur — a photograph can only pull the two together, so
@@ -323,7 +323,7 @@ the real contrast was at least this high.
 
 **The keypad is letterboxed by arithmetic, not by `aspect-ratio`.** A grid whose
 only sizing is a ratio plus max-width/max-height has nothing to compute a size
-*from* inside a centring flex box — the buttons have no intrinsic size either —
+*from* inside a centering flex box — the buttons have no intrinsic size either —
 so it collapses to nothing, which is exactly what it did the first time the app
 was run. `GRID_STYLE` sizes it with `min(100cqw, 100cqh * 4 / 6)`: container
 units are absolute lengths, so unlike percentages they can be compared across the
@@ -467,7 +467,7 @@ holds them and the note.
 **`--no-serial-card` replaces `--empty <cards>`.** Only two of the eight slots
 are ever filled here and each has its own flag, so a comma-separated list of
 slot aliases would be a general mechanism with two members. Pulling io5 is the
-one that changes behaviour: `HW_PRESENT` comes back without `HW_SC` and the KC
+one that changes behavior: `HW_PRESENT` comes back without `HW_SC` and the KC
 Monitor takes its keypad-only path.
 
 **A keypad-only machine has no console, and `HeadlessTarget` says so.** Its

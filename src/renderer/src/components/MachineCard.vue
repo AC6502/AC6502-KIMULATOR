@@ -2,9 +2,9 @@
 /**
  * The Keypad LCD Helper: the display and the pad, as one thing.
  *
- * Centred together rather than each in the middle of its own half, and separated
+ * Centered together rather than each in the middle of its own half, and separated
  * by `--card-gap` — the same space there is between two keycaps. No divider:
- * every other seam in this window is a hairline of the container's colour showing
+ * every other seam in this window is a hairline of the container's color showing
  * between two panels, because those are separate things, and a line across this
  * one would say it is two boards that happen to be stacked.
  *
@@ -48,9 +48,9 @@ const { focused } = useFocusRouter()
   position: relative;
   /* Makes the card's own height the reference for `.lcd-slot`'s bound below. */
   container-type: size;
-  /* The card carries the panel colour itself. Its two halves no longer fill it —
-     that is what centring them means — so without this the container's divider
-     colour showed through as a band above the display, a band below the pad, and
+  /* The card carries the panel color itself. Its two halves no longer fill it —
+     that is what centering them means — so without this the container's divider
+     color showed through as a band above the display, a band below the pad, and
      a line between them: exactly the divider this is meant not to have. */
   background: var(--color-neutral-900);
 }
@@ -59,7 +59,7 @@ const { focused } = useFocusRouter()
   The pad asks for the height its own width entitles it to — six rows of caps
   four across — rather than taking whatever is left over.
 
-  That is what lets the pair be centred: with the pad filling the column there is
+  That is what lets the pair be centered: with the pad filling the column there is
   no spare height to put above the display. `flex-shrink` still applies, so a
   column too short for the whole card squeezes the pad, and its grid letterboxes
   down inside it exactly as it did before. The `1.25rem` is the pad's own bottom
@@ -88,7 +88,7 @@ const { focused } = useFocusRouter()
 .machine > .lcd-slot {
   width: 100%;
   max-width: calc((100cqh - 34px) / 1.78 + 2.5rem);
-  /* Centred once the bound bites. A stretched flex item that cannot stretch sits
+  /* Centered once the bound bites. A stretched flex item that cannot stretch sits
      at the start of the cross axis, which put the display a few points to the
      left of the pad — the one misalignment on a card whose whole point is that
      the two line up. */

@@ -4,7 +4,7 @@ import { DEFAULT_SERIAL_CONFIG } from '@shared/types'
 /**
  * Type text into the machine down the serial line.
  *
- * The ACE pasted by synthesising key presses on its matrix keyboard. A KIM has
+ * The ACE pasted by synthesizing key presses on its matrix keyboard. A KIM has
  * no such keyboard — it has 24 keys and a serial port — so this goes in as
  * bytes arriving at the ACIA, exactly as if they had been typed at the other
  * end of the cable. Which means it accepts anything the KC Monitor's serial

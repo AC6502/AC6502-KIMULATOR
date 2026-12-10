@@ -130,7 +130,7 @@ export function useMachine() {
     // 2. Build the machine. The Serial Card is the one card that is genuinely
     //    optional — unfitting it is how the keypad-only path the KC Monitor
     //    supports gets exercised — and io6 holds whatever was last wired to the
-    //    IO6. An id this build does not recognise leaves the breadboard empty
+    //    IO6. An id this build does not recognize leaves the breadboard empty
     //    rather than failing the boot.
     shape.value = { serialCard: settings.serialCardFitted, breadboard: settings.breadboard }
     store.setFrequency(settings.frequency ?? DEFAULT_FREQUENCY)
@@ -164,7 +164,7 @@ export function useMachine() {
     }
 
     // Re-read the reset vector now both images are in place, instead of the
-    // uninitialised address the CPU reset to when the machine was constructed.
+    // uninitialized address the CPU reset to when the machine was constructed.
     store.resetCPU()
 
     // 3b. Anything else the command line attached. After the reset, not before —
