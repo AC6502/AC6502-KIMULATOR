@@ -4,7 +4,7 @@ import type { IO } from '../IO'
  * IO6, and how a circuit describes itself to it.
  *
  * `io6` (`$9400–$97FF`) is where a breadboard gets wired on a real KIM. Both of
- * the type-in cards in 6502-DOCS write to `$9400`, so this is the window that
+ * the type-in cards in AC6502-DOCS write to `$9400`, so this is the window that
  * matters and the one a circuit occupies whole.
  *
  * A circuit is an ordinary `IO` card — nothing about the bus knows it is

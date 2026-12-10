@@ -34,7 +34,7 @@ function bareSession(): Session {
 /**
  * Assemble bytes into the BIOS at `at` and point the reset vector there.
  *
- * `$A000` rather than 6502-EMULATOR's `$C000`: on a KIM that address is the
+ * `$A000` rather than AC6502-EMULATOR's `$C000`: on a KIM that address is the
  * PIA, mirrored every four bytes, so a program assembled there would be writing
  * to a 65C21. And the vector goes into the Keypad Card's ROM, because the card
  * overlays `$E000-$FFFF` and `$FFFC` of `BIOS.bin` is not on this bus.
@@ -379,7 +379,7 @@ describe('wait command', () => {
    * once the caller has been told what it is continuing from. A watchpoint that
    * fired between two `6502-kim dbg` processes has been told to nobody, and for
    * a one-off write there is no next stop to wait for, so this used to time out
-   * (6502-EMULATOR#1).
+   * (AC6502-EMULATOR#1).
    */
   it('--stopped --run answers with a stop nobody has been told about', async () => {
     program(session, 0xa000, 0xa9, 0x01, 0x8d, 0x00, 0x03) // LDA #$01; STA $0300
@@ -552,7 +552,7 @@ describe('lcd commands', () => {
 
 describe('media commands', () => {
   /**
-   * `load card-rom` is where 6502-EMULATOR has `load cart`, and the rename is
+   * `load card-rom` is where AC6502-EMULATOR has `load cart`, and the rename is
    * the point: this replaces the machine's own firmware rather than slotting in
    * a cartridge. There is no `unload`, because there is no state in which the
    * card is absent.
@@ -744,7 +744,7 @@ describe('connection errors', () => {
 
   /**
    * The families that went with the hardware. A script ported from
-   * 6502-EMULATOR should be told there is no video card and no matrix keyboard
+   * AC6502-EMULATOR should be told there is no video card and no matrix keyboard
    * on this machine, not left wondering why nothing happened.
    */
   it('has no screen or input command, because there is no such hardware', async () => {

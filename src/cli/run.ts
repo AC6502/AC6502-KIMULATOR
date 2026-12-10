@@ -141,7 +141,7 @@ Notes
 
   Every headless run is already reproducible: nothing in this machine reads the
   host clock, so the same ROMs, the same input and the same cycle budget produce
-  byte-identical results on every run and every machine. (6502-EMULATOR needs
+  byte-identical results on every run and every machine. (AC6502-EMULATOR needs
   --rtc for this; a KIM has no clock card to pin.)
 
   A keypad-only machine (--no-serial-card) has no console at all. Drive it with

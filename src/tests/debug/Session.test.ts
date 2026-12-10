@@ -141,7 +141,7 @@ describe('Session', () => {
 
   /**
    * A breakpoint that never fires must not change the program it is watching
-   * (6502-EMULATOR#2).
+   * (AC6502-EMULATOR#2).
    *
    * The instrumented run loop used to step whole instructions, so a chunk ran
    * past its budget by up to one instruction and every later chunk boundary
@@ -438,7 +438,7 @@ describe('Session', () => {
       expect(() => noSerial.machine.onReceive(0x41)).not.toThrow()
     })
 
-    // Where 6502-EMULATOR asks whether the VIA's attachments are present, this
+    // Where AC6502-EMULATOR asks whether the VIA's attachments are present, this
     // asks the opposite question and expects the opposite answer. The Keypad
     // Card is not in a slot and not optional — a machine without it is not a
     // KIM — so no slot configuration can take the pad or the LCD away.

@@ -10,7 +10,7 @@
  *
  * Bebas Neue, hex keys black on white and function keys white on black, exactly
  * as the pad is legended. It is the one place the app departs from the
- * 6502-EMULATOR theme, because the hardware does.
+ * AC6502-EMULATOR theme, because the hardware does.
  *
  * The focus badge is not drawn here. The pad shares its panel with the display —
  * they are one card — so the badge marking that panel belongs to the panel, and

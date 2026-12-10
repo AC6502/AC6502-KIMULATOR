@@ -23,7 +23,7 @@ const KC_MONITOR = readFileSync(join(ROOT, 'assets/roms/KCMonitor.bin'))
 /**
  * A KIM as it is actually built, with both ROMs in it.
  *
- * Where 6502-EMULATOR's fixture has to choose a console and fit a small CF card,
+ * Where AC6502-EMULATOR's fixture has to choose a console and fit a small CF card,
  * this one has nothing to decide: seven slots are `Empty` because the machine has
  * nothing to put in them, and the two devices that matter are on the Keypad Card,
  * which is not in a slot and cannot be left out.
@@ -123,7 +123,7 @@ describe('Snapshot', () => {
       )
     })
 
-    it('is not interchangeable with a 6502-EMULATOR snapshot', () => {
+    it('is not interchangeable with an AC6502-EMULATOR snapshot', () => {
       const snapshot = { ...captureSnapshot(machine()), format: '6502-emulator-snapshot' }
       expect(() => restoreSnapshot(machine(), snapshot)).toThrow(/not an AC6502-KIM snapshot/)
     })
@@ -183,7 +183,7 @@ describe('Snapshot', () => {
     /**
      * Where the cartridge image would be, and deliberately is not.
      *
-     * 6502-EMULATOR stores the cart in full because a cart can be swapped while
+     * AC6502-EMULATOR stores the cart in full because a cart can be swapped while
      * the machine runs. Nothing here can be — the card is soldered in — so an
      * identity is enough, and it keeps the snapshot 8 KB smaller than it would
      * otherwise be.

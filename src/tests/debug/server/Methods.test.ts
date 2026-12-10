@@ -81,7 +81,7 @@ function target(options: { console?: 'serial' | 'keypad'; serial?: boolean } = {
  * Assemble bytes into ROM at `at` and point the reset vector there.
  *
  * Programs live at $A000, in the Kernal window — the part of `BIOS.bin` the
- * Keypad Card leaves reachable. Not at $C000, where 6502-EMULATOR puts them:
+ * Keypad Card leaves reachable. Not at $C000, where AC6502-EMULATOR puts them:
  * on a KIM that is the PIA, mirrored every four bytes, and a "program" written
  * there would be a sequence of writes to a 65C21.
  *
@@ -128,7 +128,7 @@ describe('session', () => {
     })
   })
 
-  // Where 6502-EMULATOR reports whether a cartridge is in. There is no cartridge
+  // Where AC6502-EMULATOR reports whether a cartridge is in. There is no cartridge
   // here — the Keypad Card is soldered in — but whether io5 is fitted is a real
   // question about this machine, and the answer changes which methods work.
   it('reports a keypad-only machine as having no Serial Card', () => {
@@ -685,7 +685,7 @@ describe('wait.for', () => {
   })
 
   /**
-   * The regression that shipped in 1.1.1 and broke two 6502-DOCS samples.
+   * The regression that shipped in 1.1.1 and broke two AC6502-DOCS samples.
    *
    * A harness waits for one thing, then waits for the next, and builds its
    * transcript out of what each call returned. When 1.1.1 cut `output` at the
@@ -892,7 +892,7 @@ describe('wait.for', () => {
 
   /**
    * The other half of that rule, and the bug it was written for
-   * (6502-EMULATOR#1): "continue" only means continue to a caller that has been
+   * (AC6502-EMULATOR#1): "continue" only means continue to a caller that has been
    * told what it is continuing from. A one-shot client arms a watchpoint, makes
    * the machine trigger it, and then asks to run on and be told about the next
    * stop — but the stop it wanted has already fired, unwitnessed, and for a
@@ -1258,7 +1258,7 @@ describe('lcd', () => {
 
   /**
    * There is no `notSupported` case here, and that is the point. The video card
-   * 6502-EMULATOR has to ask about is optional; the LCD is on the Keypad Card,
+   * AC6502-EMULATOR has to ask about is optional; the LCD is on the Keypad Card,
    * which is soldered in, so the panel exists on every machine this emulator can
    * build — including one with no Serial Card at all.
    */

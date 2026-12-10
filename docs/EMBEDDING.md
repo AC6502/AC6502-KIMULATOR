@@ -78,7 +78,7 @@ working emulator, not a blank frame.
 
 ### What a KIM does not have
 
-6502-EMULATOR's embed takes `cart`, `prg`, `cf`, `cfsize`, `persist` and
+AC6502-EMULATOR's embed takes `cart`, `prg`, `cf`, `cfsize`, `persist` and
 `muted`. Every one of them went with hardware this machine does not carry: there
 is no cartridge slot — the Keypad Card *is* the cartridge, and it is soldered in
 — no BASIC to load a `.prg` into, no CompactFlash and no sound. Nothing persists
@@ -421,7 +421,7 @@ in and let the height follow the ratio above.
 For driving the frame after it has loaded — a "Run this" button beside a code
 block, say. Everything the URL parameters do at load time, this does at any time.
 
-Message names are prefixed `6502-kim:`, where 6502-EMULATOR's are `6502:`. The
+Message names are prefixed `6502-kim:`, where AC6502-EMULATOR's are `6502:`. The
 two emulators are separate machines, and a page that frames both should not be
 able to reset the wrong one by getting a target subtly wrong.
 
@@ -522,7 +522,7 @@ the same job with no script at all.
 
 Every `data-kim-<name>` attribute becomes the `<name>` URL parameter, with no
 list of known names in the loader — so it keeps working against an emulator newer
-than itself. The prefix is `data-kim-` rather than 6502-EMULATOR's `data-6502-`,
+than itself. The prefix is `data-kim-` rather than AC6502-EMULATOR's `data-6502-`,
 so a page documenting both machines can load both scripts without either
 claiming the other's containers.
 

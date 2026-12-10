@@ -9,7 +9,7 @@ set -euo pipefail
 # The repo path always works, with or without the app installed. If you have run
 # the Settings panel's "Install" action, plain `6502-kim` is the same program.
 #
-# The variable is SIXTY502_KIM, not SIXTY502: 6502-EMULATOR's examples use that
+# The variable is SIXTY502_KIM, not SIXTY502: AC6502-EMULATOR's examples use that
 # name for the ACE's CLI, and both repositories are checked out on the same
 # machine often enough that a shared name would eventually point one suite at the
 # other's binary.

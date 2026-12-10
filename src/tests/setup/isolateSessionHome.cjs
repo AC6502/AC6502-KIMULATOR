@@ -16,7 +16,7 @@
  * `cli/dbg/Connection` already worked around it by pointing the variable at a
  * temp directory itself. This does it once, for all of them, before any module
  * is loaded — so a test added later inherits the isolation instead of having to
- * know about it. 6502-EMULATOR carries the same file for the same reason.
+ * know about it. AC6502-EMULATOR carries the same file for the same reason.
  */
 const { mkdtempSync } = require('node:fs')
 const { tmpdir } = require('node:os')

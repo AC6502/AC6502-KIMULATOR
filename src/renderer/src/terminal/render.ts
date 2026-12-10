@@ -11,7 +11,7 @@
  * 40 columns and 24 rows left over are overscan — the part of a CRT's raster
  * that falls outside the picture the tube was set up to show. The panel then
  * scales that picture up to whatever room it has, whole pixels and all, exactly
- * as 6502-EMULATOR scales its 320 × 240 video buffer. A terminal that instead
+ * as AC6502-EMULATOR scales its 320 × 240 video buffer. A terminal that instead
  * picked a font size off the window would be a text box, and would look like
  * one.
  */

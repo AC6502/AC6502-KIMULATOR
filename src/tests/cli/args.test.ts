@@ -33,7 +33,7 @@ describe('parseFrequency', () => {
 
 /**
  * The command line is where a mistake should be caught, so every one of these
- * refuses rather than coercing. 6502-EMULATOR's `parseClock` has no
+ * refuses rather than coercing. AC6502-EMULATOR's `parseClock` has no
  * counterpart here: this machine has no clock card to pin.
  */
 

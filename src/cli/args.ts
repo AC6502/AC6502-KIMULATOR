@@ -6,7 +6,7 @@
  * would leave someone debugging their 6502 program instead of their command
  * line.
  *
- * One of 6502-EMULATOR's helpers does not come across. `parseClock` had
+ * One of AC6502-EMULATOR's helpers does not come across. `parseClock` had
  * one caller, `--rtc`, which existed to pin the
  * one input to the engine that read the host clock. A KIM has no clock card, so
  * there is nothing to pin and every run is already reproducible.
@@ -231,7 +231,7 @@ export function parseFlowControlFlags(values: {
  * is refused rather than quietly saying nothing.
  *
  * `ace` is refused with a reason of its own rather than the list of cards.
- * It is a real card in `SerialCard.ts`, and 6502-EMULATOR takes it, so someone
+ * It is a real card in `SerialCard.ts`, and AC6502-EMULATOR takes it, so someone
  * porting a command line from there should hear why it does not fit here, not
  * that it is a typo.
  */

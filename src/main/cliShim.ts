@@ -19,7 +19,7 @@ import type { CliShimStatus } from '../shared/types'
  * to point the shim at, and `npm run cli` already runs it directly.
  *
  * The name is `6502-kim`, not `6502`: it matches the hardware repository, and
- * it cannot collide with the `6502` shim 6502-EMULATOR installs — both
+ * it cannot collide with the `6502` shim AC6502-EMULATOR installs — both
  * emulators are expected on the same machine.
  */
 export class CliShimService {

@@ -88,7 +88,7 @@ describe('clearing', () => {
 })
 
 describe('the default location', () => {
-  // Not ~/.6502: 6502-EMULATOR owns that, and the two are separate applications
+  // Not ~/.6502: AC6502-EMULATOR owns that, and the two are separate applications
   // a person can run at the same time. Sharing it would mean the second to start
   // finds the lock held, or that a client attaches to the wrong machine.
   it('is session.json under the KIMulator\'s own home, not the ACE\'s', () => {

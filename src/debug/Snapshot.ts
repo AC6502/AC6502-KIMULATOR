@@ -86,7 +86,7 @@ export interface Snapshot {
   /**
    * The Keypad Card's ROM, the same way, and for a sharper reason.
    *
-   * This is where 6502-EMULATOR stores the cartridge image in full, because a
+   * This is where AC6502-EMULATOR stores the cartridge image in full, because a
    * cartridge can be swapped on a running machine and the host has no way to
    * find those bytes again. Nothing here can be swapped mid-run: the card is
    * soldered in, and the only way to change its ROM is Settings → FILES, which

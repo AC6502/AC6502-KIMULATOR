@@ -91,7 +91,7 @@ describe('run --serial-card / --cts / --dcd', () => {
   /**
    * The ACE's serial is on the ACE board. The plan (RTSCTS-PLAN D1) makes this
    * a usage error rather than a silent fallback, and pins it with a test,
-   * because the obvious way to port 6502-EMULATOR's parser is to copy all three.
+   * because the obvious way to port AC6502-EMULATOR's parser is to copy all three.
    */
   it('refuses --serial-card ace as a card that cannot be fitted to a KIM', async () => {
     await expect(runCommand(['--headless', '--serial-card', 'ace'])).rejects.toThrow(

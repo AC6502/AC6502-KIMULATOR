@@ -26,7 +26,7 @@ export interface SessionLock {
 /**
  * `~/.6502-kim/session.json`, not `~/.6502/session.json`.
  *
- * The one place the lock file has to diverge from 6502-EMULATOR's. The two
+ * The one place the lock file has to diverge from AC6502-EMULATOR's. The two
  * emulators are separate applications a person can perfectly well run at the
  * same time, and sharing a path would mean the second to start finds the lock
  * held and refuses — or, worse, that `6502-kim dbg` attaches to an ACE and

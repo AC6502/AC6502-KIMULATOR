@@ -147,7 +147,7 @@ onMounted(async () => {
 
   Below 700px there is no width to do this with, so it stays a column. See
   OnScreenKeyboard for the board's half of the same breakpoint, MachineCard for
-  the card's, and 6502-EMULATOR's App.vue for the same rule over its screen.
+  the card's, and AC6502-EMULATOR's App.vue for the same rule over its screen.
 */
 @media (max-height: 480px) and (min-width: 700px) {
   .stage {

@@ -309,7 +309,7 @@ export function createMethods(target: DebugTarget): MethodTable {
       /**
        * Whether io5 holds the Serial Card.
        *
-       * Where 6502-EMULATOR reports `cartridge`. There is no cartridge to report
+       * Where AC6502-EMULATOR reports `cartridge`. There is no cartridge to report
        * on a KIM — the Keypad Card is soldered in and always present — but
        * whether the Serial Card is fitted is a real question about this machine,
        * and the answer changes which methods work.
@@ -320,7 +320,7 @@ export function createMethods(target: DebugTarget): MethodTable {
        * `--cts` and `--dcd` take — only the jumpers that card has. Null when
        * `serialCard` is false: there is no card to describe.
        *
-       * 6502-EMULATOR reports this as `serialCard`, which here already says
+       * AC6502-EMULATOR reports this as `serialCard`, which here already says
        * whether one is fitted.
        */
       serialCardConfig: machine.acia() ? machine.serialCard : null,
@@ -784,7 +784,7 @@ export function createMethods(target: DebugTarget): MethodTable {
     /**
      * Replace the Keypad Card's ROM with a freshly built KC Monitor image.
      *
-     * Where 6502-EMULATOR has `media.loadCart`, and deliberately not named like
+     * Where AC6502-EMULATOR has `media.loadCart`, and deliberately not named like
      * it: there is no cartridge slot on this machine and nothing to unload into.
      * This is the scripted equivalent of Settings → FILES → Keypad Card ROM —
      * how the firmware built in the sibling repository gets tested without
@@ -825,7 +825,7 @@ export function createMethods(target: DebugTarget): MethodTable {
     // keypad
     //
     // The pad is the machine's own input, and on a KIM without a Serial Card it
-    // is the only one. Where 6502-EMULATOR has input.key, input.joystick and
+    // is the only one. Where AC6502-EMULATOR has input.key, input.joystick and
     // input.type, there is exactly this: the 74C922 reports one thing, a code,
     // and there is nothing else on the board to drive.
     //
@@ -951,7 +951,7 @@ export function createMethods(target: DebugTarget): MethodTable {
     //
     // lcd
     //
-    // Where 6502-EMULATOR reads the video card, this reads the 16x2 on the
+    // Where AC6502-EMULATOR reads the video card, this reads the 16x2 on the
     // Keypad LCD Helper — which on a KIM is not a secondary display but the
     // machine's own, the one the KC Monitor draws its address and byte on.
     //
@@ -1365,7 +1365,7 @@ export function createMethods(target: DebugTarget): MethodTable {
       // next stop has already missed the one it wanted, and for a one-off write
       // there is no next one: it would wait out its whole timeout while the
       // answer sat in front of it. So an unreported stop is answered instead of
-      // resumed. (6502-EMULATOR#1.)
+      // resumed. (AC6502-EMULATOR#1.)
       if (wantStop && !session.isRunning) {
         const paused: StopReason = { kind: 'paused' }
         const retained: StopReason | undefined = mode

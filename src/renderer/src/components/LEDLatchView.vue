@@ -3,7 +3,7 @@
  * The KIM Demo's eight LEDs.
  *
  * Bit 7 leftmost, bit 0 rightmost, and the byte in hex beneath — the order and
- * the notation both come from the type-in cards in 6502-DOCS, so what someone
+ * the notation both come from the type-in cards in AC6502-DOCS, so what someone
  * reads off this panel matches what the card told them to expect. That ordering
  * is `breadboard/leds.ts`, tested, because it is the one thing here that can be
  * wrong rather than merely ugly.

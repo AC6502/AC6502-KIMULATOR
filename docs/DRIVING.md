@@ -34,7 +34,7 @@ Three properties make it usable as a test target rather than a toy:
 - **It is deterministic, with nothing to configure.** Nothing in this machine
   reads the host clock — there is no clock card to read — so the same ROMs, the
   same input and the same cycle budget land in the same state every time.
-  (6502-EMULATOR needs `--rtc` for this. A KIM does not.)
+  (AC6502-EMULATOR needs `--rtc` for this. A KIM does not.)
 - **It is fast, and can skip its own boot.** Millions of emulated cycles a
   second unpaced, and a snapshot turns the LCD's power-on ritual into a
   millisecond restore.
@@ -51,7 +51,7 @@ CLI ships inside the app and Electron's bundled Node runs it, so nothing needs a
 Node runtime of its own. From a checkout, build it first with
 `npm run build:cli`.
 
-The name is `6502-kim`, not `6502`: 6502-EMULATOR installs that one, both are
+The name is `6502-kim`, not `6502`: AC6502-EMULATOR installs that one, both are
 expected on the same machine, and they must not collide — including in
 `~/.6502-kim/session.json`, which is where a running KIM publishes its debug
 port and token.
@@ -261,7 +261,7 @@ HD44780's four ~41 ms software delays. Pay it once:
 
 A snapshot records the machine's shape as well as its contents, so one taken
 with the LEDs fitted refuses to restore into an empty breadboard, and one taken by
-6502-EMULATOR is refused outright — the format string is `6502-kim-snapshot`.
+AC6502-EMULATOR is refused outright — the format string is `6502-kim-snapshot`.
 
 ## Waiting, not sleeping
 
@@ -381,7 +381,7 @@ done
 
 ## What this machine does not have
 
-A script ported from 6502-EMULATOR will reach for these and should be told why
+A script ported from AC6502-EMULATOR will reach for these and should be told why
 they are absent rather than left wondering:
 
 | Missing | Instead |

@@ -5,7 +5,7 @@
 # On a KIM this needs no flag at all. The engine is driven entirely by cycle
 # accumulators, and unlike its sibling this machine has **no clock card** —
 # nothing in it reads the host's clock, so there is no host state to pin.
-# 6502-EMULATOR needs `--rtc` for what this script gets for free, and the reason
+# AC6502-EMULATOR needs `--rtc` for what this script gets for free, and the reason
 # it needs one is exactly the card a KIM does not have.
 #
 # What still has to be got right is *how time is bought*, and the two ways of

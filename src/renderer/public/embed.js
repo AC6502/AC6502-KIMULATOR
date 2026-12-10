@@ -13,7 +13,7 @@
  * parameters it does not recognise, so a loader that forwards everything stays
  * useful against a version of the emulator newer than itself.
  *
- * The prefix is `data-kim-` rather than 6502-EMULATOR's `data-6502-`, and the
+ * The prefix is `data-kim-` rather than AC6502-EMULATOR's `data-6502-`, and the
  * two loaders can therefore sit on one page without either of them claiming the
  * other's containers — which the DOCS site, documenting both machines, is going
  * to need.

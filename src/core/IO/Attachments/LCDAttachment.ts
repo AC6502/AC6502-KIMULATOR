@@ -23,7 +23,7 @@ import type { DeviceState } from '../../DeviceState'
  *    0 = pixel off
  *    1 = pixel on
  *
- * Forward-ported from 6502-EMULATOR@d8b7882, which drove the same panel from a
+ * Forward-ported from AC6502-EMULATOR@d8b7882, which drove the same panel from a
  * 6522's Port A and Port B. The three control pins land on the same bits either
  * way, so the retarget is a change of chip, not of code — what is new here is
  * the snapshot support, which that commit predates.
@@ -411,7 +411,7 @@ export class LCDAttachment extends AttachmentBase {
    *
    * One tick is one PHI2 cycle. At d8b7882 this counted 128 cycles a tick, which
    * is what that host called it at; the PIA passes every clock cycle through to
-   * its peripherals, as the VIA in 6502-EMULATOR does, so the divisor goes.
+   * its peripherals, as the VIA in AC6502-EMULATOR does, so the divisor goes.
    */
   tick(cpuFrequency: number): void {
     this.blinkAccumulator += 1000 / cpuFrequency

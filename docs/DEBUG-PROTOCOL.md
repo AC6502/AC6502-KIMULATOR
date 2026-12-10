@@ -4,7 +4,7 @@ A running emulator — headless or the desktop app — can serve a JSON-RPC 2.0
 service on a loopback port. `6502-kim dbg` and `6502-kim attach` are clients of
 it, and so is anything else that can make an HTTP request.
 
-This document is the reference. It is a port of 6502-EMULATOR's, amended for a
+This document is the reference. It is a port of AC6502-EMULATOR's, amended for a
 machine with a keypad and a two-line LCD instead of a keyboard, a joystick and a
 video card — the differences are called out where they matter, because most
 readers arrive here already knowing the other one.
@@ -21,7 +21,7 @@ readers arrive here already knowing the other one.
 - [Methods](#methods)
 - [Notifications](#notifications)
 - [Errors](#errors)
-- [Differences from 6502-EMULATOR](#differences-from-6502-emulator)
+- [Differences from AC6502-EMULATOR](#differences-from-6502-emulator)
 
 ---
 
@@ -195,14 +195,14 @@ machine with io5 vacant, and the KC Monitor guards every ACIA access on
 `HW_PRESENT & HW_SC`, so it is a configuration the firmware explicitly supports.
 On such a machine every `serial.*` method reports `NOT_SUPPORTED`.
 
-`serialCard` is where 6502-EMULATOR reports `cartridge`. There is no cartridge to
+`serialCard` is where AC6502-EMULATOR reports `cartridge`. There is no cartridge to
 report: the Keypad Card *is* the cartridge and it is soldered in.
 
 `serialCardConfig` is which card io5 holds and where its jumper is, by the names
 `--serial-card`, `--cts` and `--dcd` take: `{card: "standard", jumpers: {cts:
 "ground"}}` unless something moved them, or `{card: "pro", jumpers: {dcd: ...}}`.
 Only the jumper that card has. `null` when `serialCard` is `false`. There is no
-`ace`: its serial is on the ACE board. 6502-EMULATOR reports the same object as
+`ace`: its serial is on the ACE board. AC6502-EMULATOR reports the same object as
 `serialCard`, which here already says whether a card is fitted at all. See
 [`serial.lines`](#serial) for what the jumper does.
 
@@ -294,7 +294,7 @@ taps are attached only while a watchpoint exists.
 breakpoint changes how the run loop is driven, not when anything happens in
 emulated time: a run with a breakpoint that never fires is cycle-for-cycle the
 run without it, down to the cycle each byte of a paste reaches the ACIA. It was
-not always so — see 6502-EMULATOR#2, where one unreached breakpoint moved every
+not always so — see AC6502-EMULATOR#2, where one unreached breakpoint moved every
 chunk boundary.
 
 ### reg
@@ -372,7 +372,7 @@ Source line numbers are not recovered; a listing does not carry the mapping.
 pass `data` when that is not what you want. Loading either ROM resets the
 machine.
 
-`media.loadCardROM` stands where 6502-EMULATOR has `media.loadCart`, and is
+`media.loadCardROM` stands where AC6502-EMULATOR has `media.loadCart`, and is
 deliberately not named like it. There is no cartridge slot on this machine and
 nothing to unload into — **there is no `media.loadCart` and no
 `media.unloadCart`**. This is the scripted equivalent of Settings → FILES →
@@ -464,7 +464,7 @@ cable.
 ### keypad
 
 The pad, and on a machine without a Serial Card the only input there is. Where
-6502-EMULATOR has `input.key`, `input.joystick` and `input.type`, there is
+AC6502-EMULATOR has `input.key`, `input.joystick` and `input.type`, there is
 exactly this: the MM74C922 reports one thing, a code, and there is nothing else
 on the board to drive.
 
@@ -504,7 +504,7 @@ PGDN ◄ ►` — which is also what the panel colours by.
 
 ### lcd
 
-The KIM's 16×2 LCD. Where 6502-EMULATOR reads a video card, this
+The KIM's 16×2 LCD. Where AC6502-EMULATOR reads a video card, this
 reads the machine's own display — the one the KC Monitor draws its address and
 byte on. It is never `NOT_SUPPORTED`: the video card is optional, the Keypad Card
 is soldered in.
@@ -681,7 +681,7 @@ branch on without scraping text:
 
 ---
 
-## Differences from 6502-EMULATOR
+## Differences from AC6502-EMULATOR
 
 For anyone porting a script across. Everything not listed is identical.
 
@@ -706,9 +706,9 @@ For anyone porting a script across. Everything not listed is identical.
 | `mem.*` space `card` | The same image, byte-addressable and writable. |
 | `sym.load` format `lst` | ca65 listings, which is what the KC Monitor's build produces. |
 | `session.info` `serialCard` | Replaces `cartridge`. |
-| `session.info` `serialCardConfig` | 6502-EMULATOR's `serialCard` object, renamed because `serialCard` was taken. `standard` or `pro`, never `ace`. |
-| `serial.lines` | The same method as 6502-EMULATOR's, but `NOT_SUPPORTED` on a keypad-only machine rather than reporting `pins: null`. |
-| `session.info` `flowControl` | The same field as 6502-EMULATOR's, and it does the same work: the KC Monitor raises RTS once its receive ring passes `$C0` unread bytes, so input really is held. |
+| `session.info` `serialCardConfig` | AC6502-EMULATOR's `serialCard` object, renamed because `serialCard` was taken. `standard` or `pro`, never `ace`. |
+| `serial.lines` | The same method as AC6502-EMULATOR's, but `NOT_SUPPORTED` on a keypad-only machine rather than reporting `pins: null`. |
+| `session.info` `flowControl` | The same field as AC6502-EMULATOR's, and it does the same work: the KC Monitor raises RTS once its receive ring passes `$C0` unread bytes, so input really is held. |
 | `session.info` `console` | `serial` or **`keypad`**, not `serial` or `video`. |
 | `state.load` `cardROMMismatch` | The second ROM's `force` report. |
 | Snapshot `format` | `6502-kim-snapshot`. The two are not interchangeable, and each refuses the other's. |

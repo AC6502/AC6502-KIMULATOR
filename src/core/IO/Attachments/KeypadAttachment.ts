@@ -19,7 +19,7 @@ import type { DeviceState } from '../../DeviceState'
  * and CA2 is connected to its OE (Output Enable) pin, so data is only driven onto the
  * bus when OE is asserted LOW by the PIA.
  *
- * Ported from 6502-EMULATOR@d8b7882. The USB HID lookup that lived here has moved to
+ * Ported from AC6502-EMULATOR@d8b7882. The USB HID lookup that lived here has moved to
  * KeypadMap, which the UI, the CLI and this emulator's tests share — the encoder does
  * not know what is printed on the keycap, it knows a number, and so does this class.
  */

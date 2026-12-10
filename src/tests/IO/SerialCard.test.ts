@@ -442,7 +442,7 @@ describe('Serial cards and their jumpers', () => {
   })
 
   // Everything above is the chip and the card table, byte-identical with
-  // 6502-EMULATOR's copy. What follows is this machine: a KIM fits the Serial
+  // AC6502-EMULATOR's copy. What follows is this machine: a KIM fits the Serial
   // Card or the Serial Card Pro in io5, or nothing at all.
   describe('the machine', () => {
     it('is built with the Serial Card, CTS EN at ground', () => {

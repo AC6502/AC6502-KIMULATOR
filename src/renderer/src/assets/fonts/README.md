@@ -7,7 +7,7 @@ else. Bundled as a `@font-face` in `../../style.css` rather than fetched from a
 CDN, so the pad renders correctly offline and inside the Electron build, where
 there is no network and the CSP forbids one.
 
-- **Source** — copied from `6502-DOCS/docs/public/fonts/BebasNeue-Regular.woff2`,
+- **Source** — copied from `AC6502-DOCS/docs/public/fonts/BebasNeue-Regular.woff2`,
   which is where the family's docs already serve it from. Keeping one subset
   across the two projects means the pad in the emulator and the pad in the docs
   are set in the same metrics.

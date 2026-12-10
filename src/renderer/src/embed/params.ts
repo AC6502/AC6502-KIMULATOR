@@ -28,7 +28,7 @@ import { parseKeys } from './keys'
  *
  * ## What a KIM does not have
  *
- * 6502-EMULATOR's embed takes `cart`, `prg`, `cf`, `cfsize`, `persist` and
+ * AC6502-EMULATOR's embed takes `cart`, `prg`, `cf`, `cfsize`, `persist` and
  * `muted`. Every one of them went with hardware this machine does not carry:
  * there is no cartridge slot (the Keypad Card *is* the cartridge and it is
  * soldered in), no BASIC to load a `.prg` into, no CompactFlash and no sound.

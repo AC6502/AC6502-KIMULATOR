@@ -14,7 +14,7 @@ import type { StopReason } from '@debug/Session'
  * without reloading the iframe or round-tripping through a URL. Everything the
  * URL parameters can do at load time, this can do at any time.
  *
- * Message names are prefixed `6502-kim:` rather than 6502-EMULATOR's `6502:`,
+ * Message names are prefixed `6502-kim:` rather than AC6502-EMULATOR's `6502:`,
  * for the same reason the lock file is `~/.6502-kim` and a snapshot says
  * `6502-kim-snapshot`: the two emulators are separate machines, and a docs page
  * that frames both — which the DOCS site will — should not be able to reset the

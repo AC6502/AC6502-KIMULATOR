@@ -7,7 +7,7 @@
 # as `keypad.press`; there is no `type` and no release, because the MM74C922
 # reports a press and nothing else.
 #
-# The procedure is the one on the 6502-DOCS type-in cards:
+# The procedure is the one on the AC6502-DOCS type-in cards:
 #
 #   0 8 0 0     key the start address, a nibble at a time
 #   INS         enter data-edit mode

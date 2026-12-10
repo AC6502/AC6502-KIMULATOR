@@ -3,7 +3,7 @@
  *
  * Two sources, and neither is derived from the other:
  *
- *   • `assets/keyboard/keyboard-layout.json` in 6502-DOCS — the board's KLE
+ *   • `assets/keyboard/keyboard-layout.json` in AC6502-DOCS — the board's KLE
  *     layout. Every position, width, legend and keycap colour below is that
  *     file, converted from KLE's cursor-and-offset form to absolute `x`.
  *   • `docs/reference/keyboard-matrix.md` — what the AB Controller sends when a
@@ -18,11 +18,11 @@
  *
  * One description, two machines:
  *
- *   • 6502-EMULATOR hands `hid` to `Machine.onKeyDown`, and the keyboard
+ *   • AC6502-EMULATOR hands `hid` to `Machine.onKeyDown`, and the keyboard
  *     attachments work out the matrix position and the ASCII exactly as the
  *     controller does. Shift and Ctrl go down and up around the key like real
  *     modifiers rather than being resolved here.
- *   • 6502-KIMULATOR has no such keyboard on the board. It puts `code` on the
+ *   • AC6502-KIMULATOR has no such keyboard on the board. It puts `code` on the
  *     wire, which is what this keyboard wired to its serial port would send.
  */
 
@@ -58,7 +58,7 @@ export interface KeyCap {
 
 // USB HID usage IDs. Unused by this machine, which has no keyboard to give them
 // to — they are here because this file is the keyboard and is kept identical
-// with 6502-EMULATOR's copy, where they are what `Machine.onKeyDown` wants.
+// with AC6502-EMULATOR's copy, where they are what `Machine.onKeyDown` wants.
 const A = 0x04 // KeyA; letters run in alphabet order from here
 const DIGIT = [0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27] // 1…9, 0
 

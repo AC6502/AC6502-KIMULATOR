@@ -21,7 +21,7 @@ import type { DeviceState } from '../DeviceState'
  *   CA2      the encoder's active-low output enable, driven from CRA bits 3-5
  *
  * There are no timers and no shift register — that is the whole difference from
- * the 6522 in 6502-EMULATOR, and it is why this file is a third of VIA.ts.
+ * the 6522 in AC6502-EMULATOR, and it is why this file is a third of VIA.ts.
  */
 export class PIA implements IO {
 

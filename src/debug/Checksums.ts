@@ -10,7 +10,7 @@
  * algorithm is simple enough that "written incorrectly" is not a real risk next
  * to "the polyfill doesn't have this export."
  *
- * 6502-EMULATOR's copy carries Adler-32 as well, for the trailer a zlib stream
+ * AC6502-EMULATOR's copy carries Adler-32 as well, for the trailer a zlib stream
  * needs. That was `PNG.ts`'s, and a 16x2 character display has nothing worth
  * encoding as a PNG, so neither comes across.
  */

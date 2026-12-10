@@ -17,7 +17,7 @@ import { SymbolTable } from '../../debug/symbols/Symbols'
 /**
  * How the machine is being talked to.
  *
- * Where 6502-EMULATOR chooses between a serial console and a video card, a KIM
+ * Where AC6502-EMULATOR chooses between a serial console and a video card, a KIM
  * chooses between the Serial Card and nothing: `keypad` is a machine with io5
  * vacant, driven from the pad and read off the LCD. It is a configuration the
  * firmware explicitly supports — `KC Monitor.asm` guards every ACIA access on
@@ -54,7 +54,7 @@ export interface HeadlessOptions {
    * where nothing the console does with its lines can reach the chip.
    *
    * Not `serialCard`, which already says whether one is fitted, here and in
-   * `session.info`; in 6502-EMULATOR, where every machine has one, it is.
+   * `session.info`; in AC6502-EMULATOR, where every machine has one, it is.
    */
   serialCardConfig?: SerialCardConfig
 

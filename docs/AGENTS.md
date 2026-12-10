@@ -1,4 +1,4 @@
-# Working notes for 6502-KIMULATOR
+# Working notes for AC6502-KIMULATOR
 
 Read this before changing anything here. It is what the machine is, where the
 code comes from, the conventions the repository is held to, and what building it
@@ -6,7 +6,7 @@ taught. The original build plan it condenses is no longer in the tree; it is in
 history, as `git show a21748b:PLAN.md`.
 
 > [DRIVING.md](DRIVING.md) is the user-facing guide — *driving the emulator from
-> an agent*, the direct descendant of `6502-EMULATOR/docs/AGENTS.md`, written to
+> an agent*, the direct descendant of `AC6502-EMULATOR/docs/AGENTS.md`, written to
 > be copied into someone else's project. It documents commands, so it landed
 > with the CLI in phase 7. **This** file is the working notes for building the
 > emulator; that one is for using it.
@@ -59,18 +59,18 @@ can be fitted later without reworking the bus. What does not come across is the
 
 | Source | What it settles |
 |---|---|
-| `../6502-EMULATOR` | Architecture, the CPU, the ACIA, `debug/`, the CLI, the Electron shell, the theme. The port's origin. |
-| `6502-EMULATOR@d8b7882` | `LCDAttachment.ts` and `KeypadAttachment.ts` only. **Nothing else at that commit is trusted.** |
+| `../AC6502-EMULATOR` | Architecture, the CPU, the ACIA, `debug/`, the CLI, the Electron shell, the theme. The port's origin. |
+| `AC6502-EMULATOR@d8b7882` | `LCDAttachment.ts` and `KeypadAttachment.ts` only. **Nothing else at that commit is trusted.** |
 | `docs/reference/lcd-reference.png` | The LCD panel's visual specification. The renderer it records no longer exists anywhere; this image is all there is. Do not delete it. |
 | `../../Kicad/AC6502-KIM` | The hardware. `README.md` for the overlay map and the PIA pinout; `Firmware/KC Monitor/` for the ROM and `KC Monitor.asm`. |
 | `../../Assembly/AC6502-BIOS` | `BIOS.bin`, and `Kernal.asm` / `BIOS.inc` for `KernalInit`, the slot probes and `HW_PRESENT`. |
-| `../6502-DOCS` | `docs/reference/keypad-map.md` — the 24 keycodes. `docs/addons/kim.md`. The LED type-in cards. |
+| `../AC6502-DOCS` | `docs/reference/keypad-map.md` — the 24 keycodes. `docs/addons/kim.md`. The LED type-in cards. |
 | `../../Kicad/KIM Demo` | The LED latch circuit. |
 | `../bin2woz` | The upload format the Paste box has to accept. |
 
 ## Principles
 
-**Port, don't rewrite.** Where 6502-EMULATOR already solves a problem, the file
+**Port, don't rewrite.** Where AC6502-EMULATOR already solves a problem, the file
 comes over as-is — same names, same structure, same comments. Divergence has to
 earn itself.
 
@@ -211,7 +211,7 @@ deposit lines, and the machine cannot tell them from someone typing quickly.
 the far end of the cable honours RTS. `Machine.flowControl` sets it on the ACIA; `ACIA.readyToReceive` and
 `Machine.serialReady` say whether input would be held, and `SerialConsole.pump`
 sends nothing while it would. `ACIA.ts` and its test are byte-identical with
-6502-EMULATOR's: an R6551 whose receiver, transmitter and interrupts are off until
+AC6502-EMULATOR's: an R6551 whose receiver, transmitter and interrupts are off until
 command register bit 0 is set, so a byte sent to it before then is lost, and whose
 transmitter is off again whenever bits 3-2 are `00` — raising RTS stops it sending
 as well, and TDRE never sets, so firmware that echoes while RTS is high spins for
@@ -225,7 +225,7 @@ migrated to the new default.
 **The serial card is a model with jumpers, and the far end is a peer.**
 `core/IO/SerialCard.ts` is the hardware table (which of CTS, DCD and DSR each card
 ties to ground, sends to the cable, or puts on a jumper) and, like `ACIA.ts`, is
-byte-identical with 6502-EMULATOR's; so is the first part of
+byte-identical with AC6502-EMULATOR's; so is the first part of
 `tests/IO/SerialCard.test.ts`, down to the comment where the KIM's machine tests
 start. `diff` both files when touching either. `shared/serialCard.ts` is what this app
 offers of that table: `standard` (the default, `CTS EN` at ground) and `pro`,
@@ -242,8 +242,8 @@ io5 holds a card — `session.info.serialCard`, `HeadlessOptions.serialCard`,
 `MachineOptions.serialCard`, the embed's `serialcard` — and that is public, so it
 stays a boolean. Which card, with its jumpers, is `serialCardConfig`
 (`session.info`, `AppSettings`, `HeadlessOptions`, the store). Only
-`Machine.serialCard` is the config, as in 6502-EMULATOR's core, because the core
-has no boolean to clash with. 6502-EMULATOR calls the config `serialCard`
+`Machine.serialCard` is the config, as in AC6502-EMULATOR's core, because the core
+has no boolean to clash with. AC6502-EMULATOR calls the config `serialCard`
 everywhere; a script porting between the two has to rename that one field.
 
 **The KC Monitor drops what it cannot send, where the Kernal waits.** With CTS on
@@ -286,10 +286,10 @@ real renderer at a real pixel buffer and hold the result next to the photograph.
 
 **The terminal is a screen, not a text box.** `terminal/render.ts` draws a fixed
 320 × 240 raster — 40 × 24 characters of 6 × 8 in the middle, overscan around
-them — and the panel scales that whole picture to fit, the way 6502-EMULATOR
+them — and the panel scales that whole picture to fit, the way AC6502-EMULATOR
 scales its video buffer. The glyphs in `terminal/font.ts` are the ACE's, base64
 of the 256 CP437 patterns the BIOS seeds its video card with, re-extracted from
-`6502-DOCS/data/charset.json` rather than edited. They are drawn five wide and
+`AC6502-DOCS/data/charset.json` rather than edited. They are drawn five wide and
 left-aligned in the byte; bits 1-0 are clear in all 2,048 rows and bit 2 is set
 only in the box-drawing glyphs, which is how you know the cell is six wide and
 carries its own gap. Sizing the tube has the same trap the keypad had — see
@@ -395,7 +395,7 @@ not a KIM any more.
 `src/core/KeypadMap.ts` is the only description of the pad. The encoder code is
 not the key's value — `0` is `$0A` and `C`–`F` run backwards — so nothing may
 derive one from the other arithmetically. `KeypadMap.test.ts` transcribes
-6502-DOCS `docs/reference/keypad-map.md` a second time and compares; a test that
+AC6502-DOCS `docs/reference/keypad-map.md` a second time and compares; a test that
 imported the map and checked it against itself would pass whatever it said.
 
 `KCMonitor.test.ts` boots the real firmware and drives it from the pad. It is
@@ -403,7 +403,7 @@ slow on purpose — `LcdInit` runs the HD44780 power-on ritual with four ~41 ms
 software delays in it, so the splash costs ~1.8 M cycles and there is no honest
 way to skip them.
 
-`src/debug/` is a lift from 6502-EMULATOR, and almost none of it is
+`src/debug/` is a lift from AC6502-EMULATOR, and almost none of it is
 machine-specific — which is exactly why full parity was affordable. What did
 have to change is documented in
 [DEBUG-PROTOCOL.md](DEBUG-PROTOCOL.md#differences-from-6502-emulator); the short
@@ -436,7 +436,7 @@ version:
 Two things every debug test has to respect, both of them the decode:
 
 **Test programs go at `$A000`, not `$C000`.** On a KIM `$C000` is the PIA,
-mirrored every four bytes, so 6502-EMULATOR's habit of assembling a program there
+mirrored every four bytes, so AC6502-EMULATOR's habit of assembling a program there
 would be writing to a 65C21. `$A000` is the Kernal window, which the card leaves
 reachable.
 
@@ -457,7 +457,7 @@ host clock; a KIM has no clock card, so there is nothing to pin and **every
 headless run is already reproducible**. That is worth stating in the guide
 rather than leaving someone to discover it.
 
-**`--freq 1|2` came in 1.5**, as in 6502-EMULATOR: 1 MHz is the standard, and
+**`--freq 1|2` came in 1.5**, as in AC6502-EMULATOR: 1 MHz is the standard, and
 2 MHz is a Setting with a note, never a control-bar toggle, because it is
 untested on the KIM (6502-WORKING P11). The note names the machine and nothing
 below it: no board, revision or part (owner, 2026-11-21). `session.config`, `dbg config
@@ -556,7 +556,7 @@ keying on `ready` presses ESC into `LcdInit` and the keystroke is simply gone,
 which is what the first browser run showed.
 
 **The prefixes are the KIM's own**: `6502-kim:` for messages and `data-kim-` for
-the loader's attributes, where 6502-EMULATOR uses `6502:` and `data-6502-`. The
+the loader's attributes, where AC6502-EMULATOR uses `6502:` and `data-6502-`. The
 DOCS site will document both machines on one page, and identical prefixes would
 mean each loader claiming the other's containers and a mistargeted `postMessage`
 resetting the wrong emulator. Same reasoning as `~/.6502-kim` and

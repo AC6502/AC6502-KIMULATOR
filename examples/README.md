@@ -44,7 +44,7 @@ To point the examples at an installed `6502-kim` instead of the repo build:
 SIXTY502_KIM=6502-kim bash examples/run-all.sh
 ```
 
-The variable is `SIXTY502_KIM`, not `SIXTY502`: 6502-EMULATOR's examples use that
+The variable is `SIXTY502_KIM`, not `SIXTY502`: AC6502-EMULATOR's examples use that
 name for the ACE's CLI, and both repositories tend to be checked out on the same
 machine.
 

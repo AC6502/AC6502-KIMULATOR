@@ -4,7 +4,7 @@ import { KEYPAD, KEYPAD_COLS, KEYPAD_ROWS, keyForHostCode } from '@core/KeypadMa
 /**
  * The wiring between the map and the panel.
  *
- * `KeypadMap.test.ts` already checks the pad against 6502-DOCS; this checks that
+ * `KeypadMap.test.ts` already checks the pad against AC6502-DOCS; this checks that
  * what gets drawn is that pad and not a second description of it. The thing it
  * is really guarding is the last assertion in each block: the cap you click and
  * the host key you press both reach the encoder code the map names, because a

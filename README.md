@@ -14,9 +14,9 @@ Press **ESC** — on the pad or in the terminal — and you are in the monitor.
 The same build also ships an `embed.html` page for putting a machine in an
 `<iframe>` on your own site — see [Embedding](#embedding).
 
-> 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
-> [The KIM keypad chapter](https://acwright.github.io/6502-DOCS/addons/kim) is the tutorial half of this README, and
-> [the keypad map](https://acwright.github.io/6502-DOCS/reference/keypad-map) is the printable version of the table below.
+> 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/) — the user's and programmer's guide for the whole family.
+> [The KIM keypad chapter](https://docs.ac6502.org/addons/kim) is the tutorial half of this README, and
+> [the keypad map](https://docs.ac6502.org/reference/keypad-map) is the printable version of the table below.
 
 ---
 
@@ -43,7 +43,7 @@ BIOS, a binary at an address, and the Keypad Card's own firmware.
 
 Deliberately absent, because a KIM has none of it: video, sound, storage, a
 real-time clock, RAM banks, joysticks, the matrix keyboard, and BASIC. That is
-[6502-EMULATOR](https://github.com/acwright/6502-EMULATOR)'s job — same family,
+[AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR)'s job — same family,
 different machine.
 
 ---
@@ -166,8 +166,8 @@ showing one panel at a time — see *Small windows* below.
 
 The **⌨** button raises a 6502 keyboard wired to the serial port: the same 67
 keys in the same places as the ACE's, from
-[the keyboard chapter](https://acwright.github.io/6502-DOCS/using/keyboard) and
-[the keyboard matrix](https://acwright.github.io/6502-DOCS/reference/keyboard-matrix).
+[the keyboard chapter](https://docs.ac6502.org/using/keyboard) and
+[the keyboard matrix](https://docs.ac6502.org/reference/keyboard-matrix).
 
 A KIM has no keyboard of its own, but this is the board you would wire to its
 serial line, and what it puts on that line is what the AB Controller puts on it:
@@ -268,7 +268,7 @@ persist; machine state does not.
 ## The Breadboard
 
 `io6` — `$9400–$97FF` — is where a breadboard gets wired, and it is the address
-both 6502-DOCS type-in cards write to. The breadboard ships with the **KIM Demo**: eight
+both AC6502-DOCS type-in cards write to. The breadboard ships with the **KIM Demo**: eight
 LEDs behind a 74HC373 latch, bit 7 leftmost. A write anywhere in the window
 latches the byte and lights the lamps.
 
@@ -298,7 +298,7 @@ script, CI run or AI agent test 6502 code end to end.
 6502-kim attach  # an interactive monitor session
 ```
 
-The name is `6502-kim`, not `6502`: 6502-EMULATOR installs that one, both are
+The name is `6502-kim`, not `6502`: AC6502-EMULATOR installs that one, both are
 expected on the same machine, and they must not collide — including in
 `~/.6502-kim/session.json`, where a running KIM publishes its debug port and
 token.
@@ -383,7 +383,7 @@ Flags from the wrong column are refused with the reason.
 ```
 
 There is no `--cart`, no `--prg`, no `--cf`, no `--nvram` and no `--rtc`. The last
-one is worth its own sentence: it existed to pin the one input 6502-EMULATOR's
+one is worth its own sentence: it existed to pin the one input AC6502-EMULATOR's
 engine read from the host clock, and a KIM has no clock card to read one, so
 **every headless run here is already reproducible**.
 
@@ -525,8 +525,8 @@ the inline base64 forms, CORS and CSP, sizing, the `embed.js` loader, and the
 ### Install
 
 ```sh
-git clone https://github.com/acwright/6502-KIMULATOR.git
-cd 6502-KIMULATOR
+git clone https://github.com/AC6502/AC6502-KIMULATOR.git
+cd AC6502-KIMULATOR
 npm install
 ```
 
@@ -571,7 +571,7 @@ runs them — a documented command that stops working stops the build.
 
 ### CPU conformance suites
 
-The CPU core is shared with the [6502 Emulator](https://github.com/acwright/6502-Emulator)
+The CPU core is shared with the [6502 Emulator](https://github.com/AC6502/AC6502-EMULATOR)
 project, and is checked against four test suites written by other people, for real
 W65C02S silicon rather than for this emulator. They are the answer to a class of bug
 that hand-written tests are bad at catching: the flag that is right in the nine cases
@@ -672,11 +672,11 @@ commit each came from.
 
 - [AC6502-KIM](https://github.com/AC6502/AC6502-KIM) — the hardware this emulates, and the KC Monitor firmware
 - [AC6502 Hardware](https://github.com/AC6502/AC6502-ACE) — the index of the whole family
-- [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — the emulator for the rest of the family; this one's origin
+- [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — the emulator for the rest of the family; this one's origin
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — firmware source; the bundled BIOS is built from it
 - [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) / [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — templates and example programs to assemble and load
 - [bin2woz](https://github.com/acwright/bin2woz) — converts a binary into a Wozmon serial upload, which the Paste box takes as-is
-- [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site, including [the KIM chapter](https://acwright.github.io/6502-DOCS/addons/kim) and [the keypad map](https://acwright.github.io/6502-DOCS/reference/keypad-map)
+- [AC6502-DOCS](https://github.com/AC6502/AC6502-DOCS) — the documentation site, including [the KIM chapter](https://docs.ac6502.org/addons/kim) and [the keypad map](https://docs.ac6502.org/reference/keypad-map)
 
 ### The family
 
@@ -693,7 +693,7 @@ commit each came from.
 ## Credits
 
 - CPU implementation adapted from [OneLoneCoder's olcNES](https://github.com/OneLoneCoder/olcNES)
-- The HD44780 controller and the 74C922 encoder come forward from 6502-EMULATOR's own history, where they were written for the VIA-attached versions of the same parts
+- The HD44780 controller and the 74C922 encoder come forward from AC6502-EMULATOR's own history, where they were written for the VIA-attached versions of the same parts
 
 ## License
 

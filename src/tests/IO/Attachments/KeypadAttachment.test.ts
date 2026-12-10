@@ -1,5 +1,5 @@
 /**
- * Ported from 6502-EMULATOR@d8b7882, and extended.
+ * Ported from AC6502-EMULATOR@d8b7882, and extended.
  *
  * What changed is the input: that version took a USB HID usage ID and looked it
  * up in a table it owned. The table now lives in KeypadMap, shared with the UI

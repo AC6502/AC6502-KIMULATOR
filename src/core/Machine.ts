@@ -54,7 +54,7 @@ export class Machine {
    *
    * Not optional, and not in a slot. The card overlays the top of the address
    * space rather than sitting in one of the eight windows, and a machine without
-   * it is not a KIM — it is an ACE with no video card, which is 6502-EMULATOR's
+   * it is not a KIM — it is an ACE with no video card, which is AC6502-EMULATOR's
    * job. So there is no `loadCart`, no `unloadCart`, and no state in which any
    * of these three is absent.
    */
@@ -304,7 +304,7 @@ export class Machine {
    *
    * Nothing here reads it that way today — no card is handed the cycle count on
    * a bus access, and `SerialConsole.pump()` is called between slices by
-   * contract. The sibling 6502-EMULATOR *does*, and this is the bug it had: its
+   * contract. The sibling AC6502-EMULATOR *does*, and this is the bug it had: its
    * flash cartridge measures a program's busy window against this counter, so a
    * frozen one made a 20 µs window last the rest of the slice and a cart
    * polling its own chip spun until the scheduler came back. The two machines

@@ -142,7 +142,7 @@ describe('formatSymbols', () => {
 })
 
 /**
- * The three formatters with no counterpart in 6502-EMULATOR, because the
+ * The three formatters with no counterpart in AC6502-EMULATOR, because the
  * hardware they describe has none: a 16x2 character LCD where the video card
  * was, and a 24-key pad where the keyboard and the joysticks were.
  */

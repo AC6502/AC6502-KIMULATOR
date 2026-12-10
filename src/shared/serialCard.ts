@@ -35,7 +35,7 @@ export const DEFAULT_SERIAL_CARD: SerialCardConfig = {
 
 /** Why the ACE is not a card this app offers, for whoever asked for it. */
 export const SERIAL_CARD_NOT_A_KIM =
-  'the ACE\'s serial is on the ACE board, and cannot be fitted to a KIM — use 6502-EMULATOR for the ACE'
+  'the ACE\'s serial is on the ACE board, and cannot be fitted to a KIM — use AC6502-EMULATOR for the ACE'
 
 /** A card's name as a person typed it, or null if it names no card this app offers. */
 export function parseSerialCard(raw: string | null | undefined): SerialCardModel | null {

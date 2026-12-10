@@ -24,7 +24,7 @@ import {
  * Grouped by protocol family and ordered to match DEBUG-PROTOCOL.md, so the
  * method a command calls is always the next thing below its heading.
  *
- * Three of 6502-EMULATOR's families are not here, because the hardware they
+ * Three of AC6502-EMULATOR's families are not here, because the hardware they
  * drove is not on this machine: `screen` (the video card — `lcd` stands where
  * it did), `input` (the matrix keyboard and the joysticks — `key` stands where
  * they did, and presses one thing because the 74C922 reports one thing), and
@@ -672,7 +672,7 @@ async function symList(argv: string[]): Promise<number> {
 /**
  * `load rom|card-rom|bin`.
  *
- * `card-rom` is where 6502-EMULATOR has `cart`, and the rename is the point:
+ * `card-rom` is where AC6502-EMULATOR has `cart`, and the rename is the point:
  * this replaces the machine's own firmware — the scripted equivalent of
  * Settings → FILES → Keypad Card ROM, for testing a `KC Monitor.bin` built in
  * the sibling repository — rather than slotting a cartridge into a socket the
@@ -714,7 +714,7 @@ async function load(argv: string[]): Promise<number> {
 /**
  * Press keys on the pad — the whole of this machine's input.
  *
- * Where 6502-EMULATOR has `input key`, `input joystick` and `input type`. There
+ * Where AC6502-EMULATOR has `input key`, `input joystick` and `input type`. There
  * is no `--down`/`--up` here and no release: the 74C922 latches the press and
  * reports nothing else, so a release is a signal the hardware never sends.
  *
@@ -762,7 +762,7 @@ async function key(argv: string[]): Promise<number> {
 /**
  * Read the 16x2 on the Keypad LCD Helper.
  *
- * Where 6502-EMULATOR has `screen`. Not a secondary display: on a KIM this is
+ * Where AC6502-EMULATOR has `screen`. Not a secondary display: on a KIM this is
  * the machine's own panel, the one the KC Monitor draws its address and byte on,
  * and on a machine with no Serial Card it is the only thing to read. There is no
  * `lcd png` — two lines of sixteen characters is small enough to read as text,

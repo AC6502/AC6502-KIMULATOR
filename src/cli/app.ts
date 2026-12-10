@@ -94,7 +94,7 @@ const HEADLESS_ONLY: { flag: keyof LaunchFlags; why: string }[] = [
  * should fail in the terminal that typed it.
  */
 export function buildBootConfig(values: LaunchFlags, positionals: string[]): BootConfig {
-  // There is no program argument on this machine. 6502-EMULATOR takes a `.prg`
+  // There is no program argument on this machine. AC6502-EMULATOR takes a `.prg`
   // or a `.bas` positionally because it boots into BASIC; a KIM has no BASIC to
   // load one into, and bytes at an address is what a type-in card is.
   if (positionals.length > 0) {

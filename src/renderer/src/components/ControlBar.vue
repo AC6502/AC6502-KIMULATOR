@@ -3,7 +3,7 @@
  * The strip beneath the panels: what you can do to the machine without opening
  * anything.
  *
- * Ported from 6502-EMULATOR with the KIM's button set. **Load Cart is not here
+ * Ported from AC6502-EMULATOR with the KIM's button set. **Load Cart is not here
  * and is not anywhere** — the Keypad Card *is* the cartridge and it is soldered
  * into this machine's identity, so offering a slot would imply hardware that
  * does not exist. Load Program became Load Binary for the same kind of reason:

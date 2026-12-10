@@ -3,7 +3,7 @@
  * A 6502 keyboard, wired to the serial port.
  *
  * The same 67 caps in the same places as the ACE's — see `keyboard/layout.ts`,
- * which is kept identical with 6502-EMULATOR's copy. A KIM has no keyboard of
+ * which is kept identical with AC6502-EMULATOR's copy. A KIM has no keyboard of
  * its own; this is the board you would wire to its serial line, and what it puts
  * on that line is what the AB Controller puts on it: capitals, Shift for the
  * symbols and the number row, and Ctrl+A…Ctrl+Z for $01–$1A.

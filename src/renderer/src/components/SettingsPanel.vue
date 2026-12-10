@@ -2,7 +2,7 @@
 /**
  * Everything about the machine that is not a button on the control bar.
  *
- * Ported from 6502-EMULATOR with the KIM's sections. STORAGE and JOYSTICK are
+ * Ported from AC6502-EMULATOR with the KIM's sections. STORAGE and JOYSTICK are
  * gone with the hardware they configured. MACHINE and BREADBOARD are new, and
  * both change the machine's *shape* — which is why they rebuild it rather than
  * poking the one on the bench. You cannot fit a card with the power on.

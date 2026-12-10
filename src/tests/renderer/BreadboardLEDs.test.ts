@@ -4,7 +4,7 @@ describe('the LED breadboard panel', () => {
 
   /**
    * The one thing about this panel that can be wrong rather than merely ugly.
-   * 6502-DOCS' cards say bit 0 (value $01) is the rightmost lamp and bit 7
+   * AC6502-DOCS' cards say bit 0 (value $01) is the rightmost lamp and bit 7
    * ($80) the leftmost; drawn the other way round, both type-in programs look
    * like they are running backwards while behaving perfectly.
    */

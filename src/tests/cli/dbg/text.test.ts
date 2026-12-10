@@ -44,7 +44,7 @@ describe('parseByteList', () => {
 })
 
 /**
- * `\xNN` has no counterpart in 6502-EMULATOR's copy, and exists for one byte:
+ * `\xNN` has no counterpart in AC6502-EMULATOR's copy, and exists for one byte:
  * the KC Monitor's splash waits for ESC, so `\x1b` is the first thing most
  * scripted sessions send — and a raw ESC cannot be put in a shell argument.
  */

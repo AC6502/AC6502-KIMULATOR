@@ -54,7 +54,7 @@ describe('Machine', () => {
   describe('the Keypad Card', () => {
     /**
      * Not optional and not in a slot. A machine without it is not a KIM — it is
-     * an ACE with no video card, which is 6502-EMULATOR's job.
+     * an ACE with no video card, which is AC6502-EMULATOR's job.
      */
     it('is always fitted', () => {
       expect(machine.cardROM).toBeInstanceOf(CardROM)
@@ -406,7 +406,7 @@ describe('Machine', () => {
      * way yet: no card is handed the cycle count on a bus access, and
      * `SerialConsole.pump()` is called between slices by contract.
      *
-     * It is pinned anyway because the sibling 6502-EMULATOR shares this
+     * It is pinned anyway because the sibling AC6502-EMULATOR shares this
      * primitive and *does* read it mid-slice: its flash cartridge measures a
      * program's busy window against it, and a frozen counter made that window
      * last the rest of the slice. The two machines should not disagree about

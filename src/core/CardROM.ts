@@ -1,7 +1,7 @@
 /**
  * The Keypad Card's ROM — an AT28C64, 8 KB at $E000, holding the KC Monitor.
  *
- * This stands where 6502-EMULATOR has `Cart`, and is deliberately not a port of
+ * This stands where AC6502-EMULATOR has `Cart`, and is deliberately not a port of
  * it: a `Cart` models a 32 KB VCS cartridge that can be inserted and removed,
  * and the KIM has no cartridge slot. The Keypad Card *is* the cartridge, it is
  * soldered in, and a machine without it is not a KIM. So there is no unload,

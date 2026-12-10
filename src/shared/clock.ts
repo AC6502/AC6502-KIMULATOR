@@ -5,7 +5,7 @@
  * for 2 MHz: it has never run at it, and the bench KIM it replaces misread its
  * RAM at 2 MHz (6502-WORKING P11, 2026-11-11). 2 MHz is the builder's risk. So
  * this emulator offers it as a Setting with that said beside it, and on the
- * command line, but never on the control bar, as 6502-EMULATOR does
+ * command line, but never on the control bar, as AC6502-EMULATOR does
  * (`src/shared/clock.ts` there).
  *
  * The note names the machine, the KIM, and nothing below it: no board, PCB,

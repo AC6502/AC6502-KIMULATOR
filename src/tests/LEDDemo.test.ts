@@ -2,7 +2,7 @@
  * The phase 6 exit criteria, run against the real firmware and the real cards.
  *
  * `LEDLatch.test.ts` tests the chip; this one keys the two type-in programs from
- * 6502-DOCS into a booted KIM and watches the lamps, because the exit criterion
+ * AC6502-DOCS into a booted KIM and watches the lamps, because the exit criterion
  * is not "the latch latches" — that is settled next door — but "the cards work
  * as printed on a machine with the BIOS and the KC Monitor in it".
  *
@@ -36,7 +36,7 @@ const KC_MONITOR = readFileSync(join(ROOT, 'assets/roms/KCMonitor.bin'))
 
 /**
  * The binary counter, transcribed from
- * `6502-DOCS/docs/public/cards/archive/kim-led-binary-counter.html`.
+ * `AC6502-DOCS/docs/public/cards/archive/kim-led-binary-counter.html`.
  *
  *   stz $36 / lda $36 / sta $9400 / lda #50 / ldx #0 / jsr SysDelay /
  *   inc $36 / bra

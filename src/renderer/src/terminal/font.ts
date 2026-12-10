@@ -5,7 +5,7 @@
  * host happened to have. It is drawn in this one because the two machines are
  * the same family and should look it: these are the exact 8-byte glyphs the ACE
  * BIOS seeds its video card's pattern table with at $B800, so a line of text
- * here and a line of text in 6502-EMULATOR are the same picture.
+ * here and a line of text in AC6502-EMULATOR are the same picture.
  *
  * All 256 CP437 code points are here even though the panel only ever draws
  * $20-$7E — TerminalBuffer drops everything else, because rendering a control
@@ -21,7 +21,7 @@
  * it carries its own inter-character gap, and it is the cell the ACE's text mode
  * puts on screen. See `terminal/render.ts`.
  *
- * Regenerated from `6502-DOCS/data/charset.json`, which the docs extractor pulls
+ * Regenerated from `AC6502-DOCS/data/charset.json`, which the docs extractor pulls
  * out of the BIOS's `Chars.asm`. It is firmware data, not a font file: if the
  * BIOS's character set changes, this is re-extracted rather than edited.
  */

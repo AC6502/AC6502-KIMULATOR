@@ -145,7 +145,7 @@ export interface AppSettings {
    * which loads with `DEFAULT_SERIAL_CARD`: the Serial Card, `CTS EN` at
    * ground.
    *
-   * Not `serialCard`, as 6502-EMULATOR has it: here `serialCardFitted` and
+   * Not `serialCard`, as AC6502-EMULATOR has it: here `serialCardFitted` and
    * `session.info`'s `serialCard` already say whether there is one at all.
    */
   serialCardConfig: SerialCardConfig

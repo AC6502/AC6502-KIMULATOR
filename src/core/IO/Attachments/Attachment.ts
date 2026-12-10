@@ -4,7 +4,7 @@ import type { DeviceState } from '../../DeviceState'
 /**
  * Interface for devices that can be attached to PIA ports
  *
- * Ported from 6502-EMULATOR, where the same interface hangs off a 6522 VIA.
+ * Ported from AC6502-EMULATOR, where the same interface hangs off a 6522 VIA.
  * The shape survives the move because the two chips present the same thing to a
  * peripheral: two 8-bit ports with a data direction register each, and two
  * control lines per port. Only the chip driving them changed.

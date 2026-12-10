@@ -9,7 +9,7 @@ import { UsageError } from '../args'
  * on when it sees the CR — depends on the CLI doing this translation rather than
  * the shell.
  *
- * `\xNN` is here where 6502-EMULATOR's copy has no such thing, because of one
+ * `\xNN` is here where AC6502-EMULATOR's copy has no such thing, because of one
  * byte: the KC Monitor's splash waits for ESC, so `\x1b` is the first thing
  * most scripted sessions send, and a raw ESC cannot be put in a shell argument
  * either. The alternative is `--encoding base64 Gw==`, which works and reads

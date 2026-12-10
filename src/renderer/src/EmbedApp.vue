@@ -660,7 +660,7 @@ onUnmounted(() => {
   Top-left is chosen to miss the card, which sits in the right-hand column — but
   a frame too narrow for two columns has the card across the whole width, and the
   badge was then lying over most of a display that is sixteen characters wide.
-  The icon alone covers about two of them, which is the same trade 6502-EMULATOR's
+  The icon alone covers about two of them, which is the same trade AC6502-EMULATOR's
   embed makes over its screen. The words are still on the element's title.
 */
 @media (max-width: 700px), (max-height: 480px), (orientation: portrait) {

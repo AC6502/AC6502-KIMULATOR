@@ -58,7 +58,7 @@ describe('buildBootConfig', () => {
 
   /**
    * There is no program argument on this machine — no BASIC to load a `.prg`
-   * into — so a path where 6502-EMULATOR would take one is a mistake worth
+   * into — so a path where AC6502-EMULATOR would take one is a mistake worth
    * pointing at the flag that replaces it.
    */
   it('refuses a positional program and points at --bin', () => {
@@ -140,7 +140,7 @@ describe('buildBootConfig', () => {
   })
 
   /**
-   * The ACE's R6551 is on the ACE board. 6502-EMULATOR offers it, and the
+   * The ACE's R6551 is on the ACE board. AC6502-EMULATOR offers it, and the
    * obvious way to port that option parser is to copy all three cards, so the
    * refusal is pinned here: a usage error that says why, never a quiet
    * fallback to the Serial Card.
