@@ -21,7 +21,7 @@ readers arrive here already knowing the other one.
 - [Methods](#methods)
 - [Notifications](#notifications)
 - [Errors](#errors)
-- [Differences from AC6502-EMULATOR](#differences-from-6502-emulator)
+- [Differences from AC6502-EMULATOR](#differences-from-ac6502-emulator)
 
 ---
 

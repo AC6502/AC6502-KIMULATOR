@@ -406,7 +406,7 @@ way to skip them.
 `src/debug/` is a lift from AC6502-EMULATOR, and almost none of it is
 machine-specific — which is exactly why full parity was affordable. What did
 have to change is documented in
-[DEBUG-PROTOCOL.md](DEBUG-PROTOCOL.md#differences-from-6502-emulator); the short
+[DEBUG-PROTOCOL.md](DEBUG-PROTOCOL.md#differences-from-ac6502-emulator); the short
 version:
 
 - **Gone with the hardware.** `PNG.ts` and `KeyCodes.ts`, and with them
