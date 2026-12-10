@@ -130,7 +130,7 @@ npm run typecheck        # vue-tsc over the renderer + tsc over main
 npm test                 # jest, with coverage, over core/debug/host
 npm run dev              # electron-vite — the desktop app
 npm run build:web        # static site into dist/web — index.html + embed.html
-npm run preview:web      # serve it at localhost:4173/6502-KIMULATOR/
+npm run preview:web      # serve it at localhost:4173/
 npm run icons            # regenerate every icon format from build/6502.png
 npm run build:cli        # tsc -p tsconfig.cli.json — then bin/6502-kim runs it
 ```

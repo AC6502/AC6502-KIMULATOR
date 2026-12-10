@@ -1,7 +1,7 @@
 /**
  * Optional loader: turns a marked-up element into a correctly-sized <iframe>.
  *
- *   <script src="https://acwright.github.io/6502-KIMULATOR/embed.js"></script>
+ *   <script src="https://kimulator.ac6502.org/embed.js"></script>
  *   <div data-kim-panels="lcd,keys" data-kim-keys="ESC"></div>
  *
  * Convenience only. A raw <iframe> pointing at embed.html does exactly the same

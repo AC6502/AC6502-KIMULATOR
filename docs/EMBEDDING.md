@@ -7,7 +7,7 @@ written to disk.
 
 ```html
 <iframe
-  src="https://acwright.github.io/6502-KIMULATOR/embed.html?panels=lcd,keys&keys=ESC"
+  src="https://kimulator.ac6502.org/embed.html?panels=lcd,keys&keys=ESC"
   width="360" height="520"
   allow="fullscreen"
   style="border: 0"
@@ -240,7 +240,7 @@ have uploaded, build it in the host page:
 
 ```html
 <script>
-  const machine = new URL('https://acwright.github.io/6502-KIMULATOR/embed.html')
+  const machine = new URL('https://kimulator.ac6502.org/embed.html')
   machine.searchParams.set('bin', '$0800=' + new URL('counter.bin', location.href).href)
   document.querySelector('iframe').src = machine
 </script>
@@ -515,7 +515,7 @@ Convenience only — it builds the URL and sizes the frame. A raw `<iframe>` doe
 the same job with no script at all.
 
 ```html
-<script src="https://acwright.github.io/6502-KIMULATOR/embed.js"></script>
+<script src="https://kimulator.ac6502.org/embed.js"></script>
 
 <div data-kim-panels="lcd,keys" data-kim-keys="ESC" data-kim-width="360" data-kim-height="520"></div>
 ```

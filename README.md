@@ -2,11 +2,11 @@
 
 Desktop and web emulator for the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM) — the **Keypad Input Monitor**, the member of the [AC6502](https://github.com/AC6502/AC6502-ACE) family with a 24-key pad, a 16×2 LCD, and a Keypad Card that takes over the top of the memory map.
 
-Runs on **macOS, Windows, and Linux** as a native Electron application, and in any modern browser via **[GitHub Pages](https://acwright.github.io/6502-KIMULATOR/)**.
+Runs on **macOS, Windows, and Linux** as a native Electron application, and in any modern browser at **[kimulator.ac6502.org](https://kimulator.ac6502.org/)**.
 
 ## Try It in the Browser
 
-[https://acwright.github.io/6502-KIMULATOR/](https://acwright.github.io/6502-KIMULATOR/)
+[https://kimulator.ac6502.org/](https://kimulator.ac6502.org/)
 
 It boots to the KC Monitor's splash and waits, exactly as the real one does.
 Press **ESC** — on the pad or in the terminal — and you are in the monitor.
@@ -482,7 +482,7 @@ written to disk:
 
 ```html
 <iframe
-  src="https://acwright.github.io/6502-KIMULATOR/embed.html?panels=lcd,keys&keys=ESC"
+  src="https://kimulator.ac6502.org/embed.html?panels=lcd,keys&keys=ESC"
   width="360" height="520"
   allow="fullscreen"
   style="border: 0"
