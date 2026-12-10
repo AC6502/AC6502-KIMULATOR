@@ -1,6 +1,6 @@
 # AC6502 KIMulator
 
-Desktop and web emulator for the [AC6502 KIM](https://github.com/acwright/6502-KIM) — the **Keypad Input Monitor**, the member of the [AC6502](https://github.com/acwright/6502-ACE) family with a 24-key pad, a 16×2 LCD, and a Keypad Card that takes over the top of the memory map.
+Desktop and web emulator for the [AC6502 KIM](https://github.com/AC6502/AC6502-KIM) — the **Keypad Input Monitor**, the member of the [AC6502](https://github.com/AC6502/AC6502-ACE) family with a 24-key pad, a 16×2 LCD, and a Keypad Card that takes over the top of the memory map.
 
 Runs on **macOS, Windows, and Linux** as a native Electron application, and in any modern browser via **[GitHub Pages](https://acwright.github.io/6502-KIMULATOR/)**.
 
@@ -670,11 +670,11 @@ commit each came from.
 
 ## Related
 
-- [6502-KIM](https://github.com/acwright/6502-KIM) — the hardware this emulates, and the KC Monitor firmware
-- [AC6502 Hardware](https://github.com/acwright/6502-ACE) — the index of the whole family
+- [6502-KIM](https://github.com/AC6502/AC6502-KIM) — the hardware this emulates, and the KC Monitor firmware
+- [AC6502 Hardware](https://github.com/AC6502/AC6502-ACE) — the index of the whole family
 - [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — the emulator for the rest of the family; this one's origin
-- [6502-BIOS](https://github.com/acwright/6502-BIOS) — firmware source; the bundled BIOS is built from it
-- [6502-PRG](https://github.com/acwright/6502-PRG) / [6502-ASM](https://github.com/acwright/6502-ASM) — templates and example programs to assemble and load
+- [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — firmware source; the bundled BIOS is built from it
+- [6502-PRG](https://github.com/AC6502/AC6502-PRG) / [6502-ASM](https://github.com/AC6502/AC6502-ASM) — templates and example programs to assemble and load
 - [bin2woz](https://github.com/acwright/bin2woz) — converts a binary into a Wozmon serial upload, which the Paste box takes as-is
 - [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site, including [the KIM chapter](https://acwright.github.io/6502-DOCS/addons/kim) and [the keypad map](https://acwright.github.io/6502-DOCS/reference/keypad-map)
 
@@ -682,11 +682,11 @@ commit each came from.
 
 | Project | Description |
 |---------|-------------|
-| [6502-ACE](https://github.com/acwright/6502-ACE) | All-in-one Computer Experience — a single board computer |
-| [6502-COB](https://github.com/acwright/6502-COB) | Computer On a Backplane — modular desktop computer with card slots |
-| [6502-DEV](https://github.com/acwright/6502-DEV) | Development Environment Vehicle — emulation-based dev system |
-| [6502-KIM](https://github.com/acwright/6502-KIM) | Keypad Input Monitor — KIM-1 inspired minimal computer (**this one**) |
-| [6502-VCS](https://github.com/acwright/6502-VCS) | Video Computer System — cartridge-based retro gaming console |
+| [6502-ACE](https://github.com/AC6502/AC6502-ACE) | All-in-one Computer Experience — a single board computer |
+| [6502-COB](https://github.com/AC6502/AC6502-COB) | Computer On a Backplane — modular desktop computer with card slots |
+| [6502-DEV](https://github.com/AC6502/AC6502-DEV) | Development Environment Vehicle — emulation-based dev system |
+| [6502-KIM](https://github.com/AC6502/AC6502-KIM) | Keypad Input Monitor — KIM-1 inspired minimal computer (**this one**) |
+| [6502-VCS](https://github.com/AC6502/AC6502-VCS) | Video Computer System — cartridge-based retro gaming console |
 
 ---
 
