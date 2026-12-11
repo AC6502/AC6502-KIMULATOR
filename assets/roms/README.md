@@ -21,7 +21,7 @@ The family's BIOS. Spans `$8000–$FFFF` as an image, but only `$A000–$BFFF` o
 is visible on a KIM: the Kernal at `$A000–$B7FF` and the CP437 character set at
 `$B800–$BFFF`. The Keypad Card overlays everything above.
 
-- **Source** — `/Users/acwright/Developer/Assembly/AC6502-BIOS`, `BIOS.bin` at tag
+- **Source** — the AC6502-BIOS repository, `BIOS.bin` at tag
   **`v1.8`**, cut on branch `v1.x`, not the repository's `main`, which is BIOS
   2.x
 - **Commit** — `932021a429bf2c9cdc3a9cbd6a974bef9268e183` (2026-11-23)
@@ -79,7 +79,7 @@ it is the reason a KIM is a KIM rather than an ACE with no video card.
 Renamed on the way in — upstream it is `KC Monitor.bin`, with a space, which is
 awkward in a URL the web build has to fetch.
 
-- **Source** — `/Users/acwright/Developer/Kicad/AC6502-KIM`,
+- **Source** — the AC6502-KIM repository,
   `Firmware/KC Monitor/KC Monitor.bin`
 - **Commit** — `b01b5dcda9409385188abab4ec47bed237dac3c0` (2026-11-11)
 - **Version string** — `KIM MONITOR v1.1`
