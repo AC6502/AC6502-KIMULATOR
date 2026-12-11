@@ -11,7 +11,7 @@ Each ships twice, because two builds load it from two places:
 | `assets/roms/` | Electron and the CLI, via `extraResources` |
 | `src/renderer/public/roms/` | the web build, fetched from `BASE_URL + roms/…` |
 
-The copies must stay byte-identical; `BundledROM.test.ts` (phase 1) is what
+The copies must stay byte-identical; `src/tests/BundledROM.test.ts` is what
 holds them to it. Updating one and not the other ships a desktop app running a
 different ROM from the browser build, and every test would go on passing.
 

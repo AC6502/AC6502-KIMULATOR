@@ -80,6 +80,11 @@ What differs is everything that only makes sense for one of them: `--fullscreen`
 `--timeout`, `--exit-on`, `--input-after`, `--lcd` and `--json` for headless.
 Flags from the wrong column are refused with the reason.
 
+`--serial <port>` puts the machine's serial port on a real one. To test that from a script, wire two USB-serial
+adapters together, open one with `--serial` and the other from the script. Allow for the adapters: they deliver each
+write about half a second late, so a script that reads back sooner sees nothing, and that looks like a failure when
+it is not. Nothing needs DTR or RTS asserted.
+
 `--rom` takes a 32 KB BIOS in place of the bundled one, which is the KIM's stock
 BIOS 1.x. A BIOS 2.x ROM works too, as it does on a real KIM: the KC Monitor
 calls only `InitSC` and `KernalInit`, at the same addresses in both.

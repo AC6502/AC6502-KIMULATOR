@@ -54,9 +54,9 @@ npm run dev     # the desktop app, reloading as you edit
 npm test
 ```
 
-[docs/AGENTS.md](docs/AGENTS.md) and [CLAUDE.md](CLAUDE.md) are for anyone changing the KIMulator: where the code
-comes from, the layout of the source, the test suites and the CPU conformance suites, building the installers and the
-web version, and the rules the code is held to.
+- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** for anyone changing the KIMulator: the CPU core, the device
+  models and breadboard circuits, the files kept identical with AC6502-EMULATOR, the checks and the conformance
+  suites, and building the installers. [docs/DESIGN.md](docs/DESIGN.md) is why the code is built the way it is.
 
 ## Related
 
