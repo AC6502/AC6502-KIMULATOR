@@ -5,9 +5,10 @@ import type { DeviceState } from '../DeviceState'
 /**
  * The KIM Demo: eight LEDs behind a 74HC373 octal latch.
  *
- * The whole circuit: the backplane's slot select for io6 is gated with R/W and PHI2 into the '373's LE, and each output drives an
- * LED through a 330 Ω resistor to ground. That is the entire card — a write
- * strobe and eight lamps.
+ * The whole circuit: the backplane's slot select for io6 is gated with R/W
+ * and PHI2 into the '373's LE, and each output drives an LED through a 330 Ω
+ * resistor to ground. That is the entire card — a write strobe and eight
+ * lamps.
  *
  * Two consequences follow from the parts list, and both of them are the reason
  * this file exists rather than a convenient two-liner:
