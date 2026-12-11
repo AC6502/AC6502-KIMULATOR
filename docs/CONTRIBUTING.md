@@ -40,7 +40,7 @@ docs/                      the reference, which the README lists; reference/ is 
 examples/                  the worked examples, which CI runs
 bin/                       the 6502-kim command's entry point
 build/                     electron-builder resources: icons and gen-icon.mjs
-scripts/                   the installer and conformance scripts, and check-shared.mjs
+scripts/                   the installer and conformance scripts
 ```
 
 Every config has the same path aliases: `@core`, `@debug`, `@shared`, `@renderer`, and `@` for `src/renderer/src`.
@@ -194,8 +194,6 @@ download to `test-suites/`, which is not in the repository (Harte's is about a g
 source, because which CPU it predicts results for is an assembly-time switch, so it needs cc65. They run as a
 separate Jest project (`jest.conformance.cjs`) and a separate CI job, and take about ten seconds once downloaded.
 
-For a change to a shared file, `node scripts/check-shared.mjs` (see [Conventions](#conventions)).
-
 For a change to the web build or the embed, **a real browser**. A build that compiles doesn't count: embed bugs have
 looked fine until a browser ran them. Build it (`npm run build:web`), serve it (`npm run preview:web`), and drive it
 in headless Chrome over the DevTools Protocol: boot it to `KIM MONITOR v1.1`, press keys, and send it `postMessage`
@@ -226,7 +224,6 @@ machines have the same part, they keep the same file, byte for byte, and a fix i
 | `src/tests/conformance/`, `jest.conformance.cjs`, `scripts/fetch-conformance-tests.mjs` | The CPU conformance suites' runner |
 | `src/core/IO/ACIA.ts`, `src/tests/IO/ACIA.test.ts` | The R6551 ACIA |
 | `src/core/IO/SerialCard.ts`, and `src/tests/IO/SerialCard.test.ts` down to the comment in the KIMULATOR's copy where the KIM's own tests start | The Serial Card's line table |
-| `scripts/check-shared.mjs` | The check that compares them |
 
 `src/tests/CPU.test.ts` is nearly identical but not shared: one comment differs, on how each machine counts cycles.
 Don't copy it across.
@@ -235,9 +232,8 @@ To change a shared file:
 
 1. **Make the same change in both repositories.**
 2. **Run `npm test` in both**, and for a CPU change `npm run test:conformance` in both.
-3. **Compare the copies.** With the two repositories checked out side by side, `node scripts/check-shared.mjs`, run
-   in either, names any shared file that differs. If the other repository is somewhere else, give its path as the
-   argument.
+3. **We compare the copies** when we take your pull requests. With [AC6502-FORGE](https://github.com/AC6502/AC6502-FORGE)
+   beside the two repositories, `forge check copies/emulators` names any shared file that differs.
 
 ### Everything else
 
