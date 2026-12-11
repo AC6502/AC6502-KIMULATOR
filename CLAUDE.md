@@ -65,6 +65,8 @@ numbers on both sides so that it breaks if either moves.
 
 ## The bundled BIOS comes from the 1.x line
 
-The KIM never takes BIOS 2.x. `assets/roms/BIOS.bin` comes from AC6502-BIOS's `v1.x`
+The KIM's stock BIOS is 1.x, so `assets/roms/BIOS.bin` comes from AC6502-BIOS's `v1.x`
 branch (tag `v1.8` today), never its `main`, and `BundledROM.test.ts` refuses any
-version string but `6502 BIOS v1.x`. See `assets/roms/README.md`.
+version string but `6502 BIOS v1.x`. See `assets/roms/README.md`. The real KIM runs BIOS 2.x as
+well (the KC Monitor calls only `InitSC` and `KernalInit`, at the same addresses in both), and so
+does the KIMULATOR when a 2.x ROM is given with `--rom`.
