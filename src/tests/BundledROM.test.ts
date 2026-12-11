@@ -27,8 +27,9 @@ const ROMS = [
     // plus a GOTO typed at the prompt that runs, the DS1501's Crystal Select bit cleared, and the
     // serial mirror (off at boot, and with no video console on a KIM, nothing to mirror)
     sha256: '0343d53e8f073cd515e67fbfd344641d1a5a35d5f903bbdd69564e97d4a3aa51',
-    // Guards against bundling a truncated or unrelated binary. The KIM stays on
-    // BIOS 1.x permanently, so a 2.x ROM must fail here rather than ship.
+    // Guards against bundling a truncated or unrelated binary. The bundled ROM is the KIM's
+    // stock BIOS, which is 1.x, so a 2.x ROM must fail here rather than ship. A 2.x ROM still
+    // runs, as it does on a real KIM: give it with --rom.
     version: /6502 BIOS v1\.\d+/
   },
   {

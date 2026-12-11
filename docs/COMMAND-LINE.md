@@ -80,6 +80,10 @@ What differs is everything that only makes sense for one of them: `--fullscreen`
 `--timeout`, `--exit-on`, `--input-after`, `--lcd` and `--json` for headless.
 Flags from the wrong column are refused with the reason.
 
+`--rom` takes a 32 KB BIOS in place of the bundled one, which is the KIM's stock
+BIOS 1.x. A BIOS 2.x ROM works too, as it does on a real KIM: the KC Monitor
+calls only `InitSC` and `KernalInit`, at the same addresses in both.
+
 ```sh
 # The keypad-only machine, with the panel printed to stderr as it changes.
 6502-kim run --headless --no-serial-card --lcd --max-cycles 5e6

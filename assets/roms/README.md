@@ -67,8 +67,10 @@ the same scheme (see below).
 Its NVRAM save slots need an RTC card, which a KIM doesn't have, so every `Nv*`
 entry returns carry set.
 
-**The KIM stays on BIOS 1.x.** Future updates come only from AC6502-BIOS `v1.x`.
-`BundledROM.test.ts` refuses any other version string.
+**The bundled BIOS stays on the 1.x line,** the KIM's stock BIOS. Future updates
+come only from AC6502-BIOS `v1.x`, and `BundledROM.test.ts` refuses any other
+version string. A BIOS 2.x ROM runs too, as it does on a real KIM: give it with
+`--rom` ([COMMAND-LINE.md](../../docs/COMMAND-LINE.md)).
 
 ## KCMonitor.bin — 8 KB
 
