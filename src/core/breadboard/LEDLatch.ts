@@ -5,8 +5,7 @@ import type { DeviceState } from '../DeviceState'
 /**
  * The KIM Demo: eight LEDs behind a 74HC373 octal latch.
  *
- * The whole circuit, from `Kicad/KIM Demo`: the backplane's slot select for
- * io6 is gated with R/W and PHI2 into the '373's LE, and each output drives an
+ * The whole circuit: the backplane's slot select for io6 is gated with R/W and PHI2 into the '373's LE, and each output drives an
  * LED through a 330 Ω resistor to ground. That is the entire card — a write
  * strobe and eight lamps.
  *

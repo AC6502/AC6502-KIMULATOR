@@ -65,8 +65,7 @@ can be fitted later without reworking the bus. What does not come across is the
 | `../AC6502-KIM` | The hardware. `README.md` for the overlay map and the PIA pinout; `Firmware/KC Monitor/` for the ROM and `KC Monitor.asm`. |
 | `../AC6502-BIOS` | `BIOS.bin`, and `Kernal.asm` / `BIOS.inc` for `KernalInit`, the slot probes and `HW_PRESENT`. |
 | `../AC6502-DOCS` | `docs/reference/keypad-map.md` — the 24 keycodes. `docs/addons/kim.md`. The LED type-in cards. |
-| `../../Kicad/KIM Demo` | The LED latch circuit. |
-| `../bin2woz` | The upload format the Paste box has to accept. |
+| [bin2woz](https://github.com/acwright/bin2woz) | The upload format the Paste box has to accept. |
 
 ## Principles
 
