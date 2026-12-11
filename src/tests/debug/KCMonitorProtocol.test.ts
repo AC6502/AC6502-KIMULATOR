@@ -124,7 +124,7 @@ describe('the KC Monitor over the debug protocol', () => {
     await press(f, '1')
     // $8001 is in io1, which is empty: the monitor reads it through a zero-page
     // pointer, so the byte left on the bus is the pointer's high byte, $80, as a
-    // real KIM shows. (Open bus; BIOS plan B3.)
+    // real KIM shows. (Open bus: see `OPEN_BUS` in src/core/IO.ts.)
     expect(line(f)).toBe('---$8001: $80---')
 
     await press(f, '2')

@@ -277,7 +277,7 @@ describe('KC Monitor', () => {
       press(machine, '1')
       // $8001 is in io1, which is empty: the monitor reads it through a zero-page
       // pointer, so the byte left on the bus is the pointer's high byte, $80, as a
-      // real KIM shows. (Open bus; BIOS plan B3.)
+      // real KIM shows. (Open bus: see `OPEN_BUS` in src/core/IO.ts.)
       expect(machine.lcd.getRowText(0)).toBe('---$8001: $80---')
       press(machine, '2')
       expect(machine.lcd.getRowText(0)).toBe('---$0012: $00---')

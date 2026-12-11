@@ -162,7 +162,8 @@ Further reading:
   alone would not make a long paste safe — the KC Monitor handles each deposit line
   while the next is arriving — which is why the monitor stops the far end with RTS
   instead. With flow control on, a paste arrives whole at 19,200 baud.
-- **RTS/CTS flow control is on by default; `--no-flow-control` turns it off.**
+- **RTS/CTS flow control is on by default; `--peer-rts ignore` turns it off**
+  (formerly `--no-flow-control`, which still works).
   Input waits while the machine holds the ACIA's RTS high and resumes in order when
   RTS drops; nothing is dropped. RTS is high from reset until `KernalInit` writes
   `$09`, so input sent that early waits for it; after that the KC Monitor raises it

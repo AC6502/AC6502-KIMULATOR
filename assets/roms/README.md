@@ -38,8 +38,8 @@ is visible on a KIM: the Kernal at `$A000–$B7FF` and the CP437 character set a
   console is the KC Monitor on serial, with no video console to copy, and every
   boot leaves the mirror off.
 
-**1.7 was two probes the KIM itself found wrong****1.7 is two probes the KIM itself found wrong** (6502-WORKING's BIOS plan, B1 and
-B4, measured on a real KIM on 3 and 11 November 2026), and both are visible here
+**1.7 was two probes the KIM itself found wrong** (measured on a real KIM on 3
+and 11 November 2026), and both are visible here
 now that this machine reads an empty slot as open bus, as the board does:
 
 - **The SID probe no longer finds a SID in an empty slot.** 1.6 read voice 3
@@ -47,7 +47,7 @@ now that this machine reads an empty slot as open bus, as the board does:
   with no Sound Card booted with `HW_PRESENT` `$50` and ran the SID setup into an
   empty window. 1.7 wants voice 3's noise to change between reads. A KIM without
   a Sound Card now reads `$10`.
-- **The CF probe recognises an empty slot and skips the wait**, which 1.6 spent
+- **The CF probe recognizes an empty slot and skips the wait**, which 1.6 spent
   0.85 s on at every boot of a KIM without a Storage Card. An empty slot reads
   `$8C` at `$8C07` and `$8F` at `$8F07`; a card answers one status at both. With
   a card it waits up to 3.0 s and leaves how long it took for a `PEEK`:
@@ -130,7 +130,7 @@ bench found on a real R6551:
 
 One visible consequence for anything driving `$9002` from the console: the
 monitor owns that register now. A deposit to it holds only until the next
-character goes out. The old behaviour — `9002: 01` leaving the board mute for
+character goes out. The old behavior — `9002: 01` leaving the board mute for
 good — is gone, and the test that pinned it drives the chip directly instead.
 
 ### Serial `R` is a call in this build
