@@ -50,7 +50,7 @@ machine.
 
 ## Four notes that will save time
 
-All four are real machine behaviour or real protocol semantics rather than
+All four are real machine behavior or real protocol semantics rather than
 emulator quirks — see [../docs/DRIVING.md](../docs/DRIVING.md) for the rest.
 
 - **The splash waits for `ESC`, and only `ESC`.** `--ESC TO START--` means it on

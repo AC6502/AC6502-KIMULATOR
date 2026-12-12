@@ -11,6 +11,6 @@ there is no network and the CSP forbids one.
   which is where the family's docs already serve it from. Keeping one subset
   across the two projects means the pad in the emulator and the pad in the docs
   are set in the same metrics.
-- **Licence** — SIL Open Font License 1.1 (Ryoichi Tsunekawa, Dharma Type).
+- **License** — SIL Open Font License 1.1 (Ryoichi Tsunekawa, Dharma Type).
   Redistribution in a bundled application is permitted; the font is not sold on
   its own and is not renamed.
