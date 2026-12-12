@@ -71,9 +71,9 @@ input it is holding can produce.
 The machine flags are the same either way — `--rom`, `--card-rom`, `--bin`,
 `--freq` (`1` or `2`, MHz), `--breadboard`, `--no-serial-card`, `--serial-card` (`standard` or `pro`) with its
 jumper `--cts` or `--dcd` (`ground` or `cable`), `--baud`, `--peer-rts`
-(`honour` or `ignore`; the older `--[no-]flow-control` still works), `--pause`,
-`--debug`, `--symbols`. `--serial-card ace` is refused: the ACE's serial is on
-the ACE board.
+(`honor` or `ignore`; the spelling `honour` and the older `--[no-]flow-control`
+still work), `--pause`, `--debug`, `--symbols`. `--serial-card ace` is refused:
+the ACE's serial is on the ACE board.
 What differs is everything that only makes sense for one of them: `--fullscreen`,
 `--detach`, `--serial <port>` and `--serial-config` for a window
 (`--serial-flow` is still accepted there, deprecated and ignored); `--realtime`, `--max-cycles`,

@@ -15,8 +15,8 @@ describe('run --flow-control / --no-flow-control', () => {
     } finally {
       out.mockRestore()
     }
-    expect(chunks.join('')).toMatch(/--peer-rts <honour\|ignore>\s+Whether the console holds its input while the machine\s+raises RTS \(default: honour\)/)
-    expect(chunks.join('')).toMatch(/--flow-control +Deprecated: --peer-rts honour/)
+    expect(chunks.join('')).toMatch(/--peer-rts <honor\|ignore>\s+Whether the console holds its input while the machine\s+raises RTS \(default: honor\)/)
+    expect(chunks.join('')).toMatch(/--flow-control +Deprecated: --peer-rts honor/)
     expect(chunks.join('')).toMatch(/--no-flow-control +Deprecated: --peer-rts ignore/)
     expect(chunks.join('')).toMatch(/--serial-card <standard\|pro>\n/)
   })
@@ -104,6 +104,12 @@ describe('run --serial-card / --cts / --dcd', () => {
     await expect(runCommand(['--headless', '--no-serial-card', '--serial-card', 'pro'])).rejects.toThrow(
       /--no-serial-card leaves io5 vacant/
     )
+  })
+
+  it.each(['honor', 'honour'])('takes --peer-rts %s as --flow-control', async (spelling) => {
+    const { host, err } = await headless(['--peer-rts', spelling])
+    expect(host.flowControl).toBe(true)
+    expect(err).not.toContain('no flow control')
   })
 
   it('takes --peer-rts ignore as --no-flow-control', async () => {

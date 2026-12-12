@@ -49,10 +49,10 @@ Machine
                             The serial card in io5 (default: standard, the Serial Card)
   --cts <ground|cable>      Where CTS EN connects CTS (default: ground); standard only
   --dcd <ground|cable>      Where DCD Select connects DCD (default: ground); pro only
-  --peer-rts <honour|ignore>
+  --peer-rts <honor|ignore>
                             Whether the console holds its input while the machine
-                            raises RTS (default: honour)
-  --flow-control            Deprecated: --peer-rts honour
+                            raises RTS (default: honor)
+  --flow-control            Deprecated: --peer-rts honor
   --no-flow-control         Deprecated: --peer-rts ignore
 
 Execution
@@ -115,7 +115,8 @@ Notes
   ignore is a terminal that ignores RTS: input is sent regardless, and what
   reaches the ACIA while its receiver is off (command register bit 0 clear, as
   after a reset) is lost, as on the board. --flow-control and --no-flow-control
-  are the older spelling, and still work for this release.
+  are the older spelling, and still work for this release. --peer-rts honour
+  still works too, as honor.
 
   --serial-card and its jumper are the other half of the handshake: whether
   the far end can stop the machine. On the Serial Card, CTS EN at ground (as on
