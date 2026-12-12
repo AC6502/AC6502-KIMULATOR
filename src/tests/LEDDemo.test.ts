@@ -36,7 +36,7 @@ const KC_MONITOR = readFileSync(join(ROOT, 'assets/roms/KCMonitor.bin'))
 
 /**
  * The binary counter, transcribed from
- * `AC6502-DOCS/docs/public/cards/archive/kim-led-binary-counter.html`.
+ * `AC6502-DOCS/site/public/cards/archive/kim-led-binary-counter.html`.
  *
  *   stz $36 / lda $36 / sta $9400 / lda #50 / ldx #0 / jsr SysDelay /
  *   inc $36 / bra

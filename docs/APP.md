@@ -36,7 +36,7 @@ showing one panel at a time — see *Small windows* below.
 
 The **⌨** button raises a 6502 keyboard wired to the serial port: the same 67
 keys in the same places as the ACE's, from
-[the keyboard chapter](https://docs.ac6502.org/using/keyboard) and
+[the keyboard chapter](https://docs.ac6502.org/ace/using/keyboard) and
 [the keyboard matrix](https://docs.ac6502.org/reference/keyboard-matrix).
 
 A KIM has no keyboard of its own, but this is the board you would wire to its

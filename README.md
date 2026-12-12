@@ -5,7 +5,7 @@ The KIMulator is the AC6502 KIM in software. The KIM (Keypad Input Monitor) is a
 of the KIM-1, programmed from a 24-key keypad and a two-line display. The KIMulator runs it on a Mac, a Windows PC or
 a Linux PC, or in a web browser.
 
-**[Website](https://ac6502.org/kim)** · **[Docs](https://docs.ac6502.org/addons/kim)** · **[Download](https://github.com/AC6502/AC6502-KIMULATOR/releases/latest)** · **[Run it in your browser](https://kimulator.ac6502.org/)**
+**[Website](https://ac6502.org/kim)** · **[Docs](https://docs.ac6502.org/using/kimulator)** · **[Download](https://github.com/AC6502/AC6502-KIMULATOR/releases/latest)** · **[Run it in your browser](https://kimulator.ac6502.org/)**
 
 ## What it emulates
 
@@ -30,8 +30,8 @@ your own build already loaded, or runs one with no window at all, for scripts, t
 
 ## Use it
 
-[The KIM chapter of the docs](https://docs.ac6502.org/addons/kim) is the guide: using the keypad, two programs to key
-in, and the serial monitor. [The keypad map](https://docs.ac6502.org/reference/keypad-map) is the printable version
+[The KIM in the docs](https://docs.ac6502.org/kim) is the guide: using the keypad, two programs to key
+in, and the serial monitor. [The keypad matrix](https://docs.ac6502.org/reference/keypad-matrix) is the printable version
 of the pad's codes. The reference is in this repository:
 
 - **[docs/APP.md](docs/APP.md):** every control and setting in the app.
@@ -72,8 +72,7 @@ npm test
 - CPU implementation adapted from [OneLoneCoder's olcNES](https://github.com/OneLoneCoder/olcNES)
 - The HD44780 controller and the 74C922 encoder come forward from AC6502-EMULATOR's own history, where they were written for the VIA-attached versions of the same parts
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 ## License
 

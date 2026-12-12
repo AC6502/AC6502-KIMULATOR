@@ -2,7 +2,7 @@
  * The table checked against the table.
  *
  * `EXPECTED` below is a second, independent transcription of AC6502-DOCS
- * `docs/reference/keypad-map.md` — every code, the key it names, the character
+ * `site/content/reference/keypad-matrix.md` — every code, the key it names, the character
  * the monitor echoes for it, and the hexadecimal value it carries. Transcribing
  * it twice is the whole point: KeypadMap is the one place the pad is described,
  * so the only thing that can catch a typo in it is another reading of the

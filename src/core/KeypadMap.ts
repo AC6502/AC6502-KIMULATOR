@@ -12,7 +12,7 @@
  * a keypad that disagrees with itself between the panel you click and the
  * `key` command you script is a bug with no single place to fix.
  *
- * Checked against AC6502-DOCS `docs/reference/keypad-map.md` and the KC Monitor's
+ * Checked against AC6502-DOCS `site/content/reference/keypad-matrix.md` and the KC Monitor's
  * own `KeySymTable`.
  */
 

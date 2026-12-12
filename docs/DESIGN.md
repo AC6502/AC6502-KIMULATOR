@@ -14,7 +14,7 @@ Why the KIMulator is built the way it is: the decisions behind the code that the
 | `docs/reference/lcd-reference.png` | The LCD panel's visual specification. The renderer it records no longer exists anywhere; this image is all there is. Do not delete it. |
 | `../AC6502-KIM` | The hardware. `README.md` for the overlay map and the PIA pinout; `Firmware/KC Monitor/` for the ROM and `KC Monitor.asm`. |
 | `../AC6502-BIOS` | `BIOS.bin`, and `Kernal.asm` / `BIOS.inc` for `KernalInit`, the slot probes and `HW_PRESENT`. |
-| `../AC6502-DOCS` | `docs/reference/keypad-map.md` — the 24 keycodes. `docs/addons/kim.md`. The LED type-in cards. |
+| `../AC6502-DOCS` | `site/content/reference/keypad-matrix.md` — the 24 keycodes. `site/content/the-machine.md`. The LED type-in cards. |
 | [bin2woz](https://github.com/acwright/bin2woz) | The upload format the Paste box has to accept. |
 
 ## The machine
@@ -30,7 +30,7 @@ not a KIM any more.
 `src/core/KeypadMap.ts` is the only description of the pad. The encoder code is
 not the key's value — `0` is `$0A` and `C`–`F` run backwards — so nothing may
 derive one from the other arithmetically. `KeypadMap.test.ts` transcribes
-AC6502-DOCS `docs/reference/keypad-map.md` a second time and compares; a test that
+AC6502-DOCS `site/content/reference/keypad-matrix.md` a second time and compares; a test that
 imported the map and checked it against itself would pass whatever it said.
 
 `KCMonitor.test.ts` boots the real firmware and drives it from the pad. It is

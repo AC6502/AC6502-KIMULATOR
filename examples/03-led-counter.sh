@@ -5,7 +5,7 @@
 # io6 — $9400-$97FF — is where a circuit gets wired on this machine, and the
 # first thing to plug into it is the KIM Demo: eight LEDs behind a 74HC373
 # latch. The program is the binary counter from
-# AC6502-DOCS/docs/public/cards/archive/kim-led-binary-counter.html, byte for byte
+# AC6502-DOCS/site/public/cards/archive/kim-led-binary-counter.html, byte for byte
 # as printed:
 #
 #   stz $36          64 36        zero the counter
