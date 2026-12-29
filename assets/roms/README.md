@@ -22,13 +22,21 @@ is visible on a KIM: the Kernal at `$A000–$B7FF` and the CP437 character set a
 `$B800–$BFFF`. The Keypad Card overlays everything above.
 
 - **Source** — the AC6502-BIOS repository, `BIOS.bin` at tag
-  **`v1.8`**, cut on branch `v1.x`, not the repository's `main`, which is BIOS
+  **`v1.9`**, cut on branch `v1.x`, not the repository's `main`, which is BIOS
   2.x
-- **Commit** — `932021a429bf2c9cdc3a9cbd6a974bef9268e183` (2026-11-23)
-- **Version string** — `6502 BIOS v1.8`
-- **SHA-256** — `0343d53e8f073cd515e67fbfd344641d1a5a35d5f903bbdd69564e97d4a3aa51`
+- **Commit** — `382dd25dbd92e1cc79c9d9e15e874afe36e40c4d` (2026-12-29)
+- **Version string** — `6502 BIOS v1.9`
+- **SHA-256** — `0c33cdbf62e9d8d3455825692df7ff655789ee1717500b62d595c565dacc4195`
 
-**1.8 is three changes on top of 1.7:**
+**1.9 is four fixes on top of 1.8.** Three are in BASIC, which a KIM reaches only
+with `KIM ENABLE` on `BASIC`, a setting this emulator doesn't have: leftover RAM
+taken for a program after a power-on (AC6502-BIOS issue #7), `SETDATE` with a
+century the clock can't hold (#8), and a comparison that lost its sign (#9). The
+fourth is in the Kernal's `KBDisable` and `KBEnable`, which made false keys on a
+machine with a GPIO Card and no keyboard encoder (#6). The KC Monitor calls
+neither.
+
+**1.8 was three changes on top of 1.7:**
 
 - **A `GOTO` or `GOSUB` typed at the prompt runs the program** (AC6502-BIOS issue
   #3). It used to print `OK` and run nothing.
@@ -55,7 +63,8 @@ now that this machine reads an empty slot as open bus, as the board does:
   `$0378`, the first status byte.
 
 Every 1.6 routine address holds. Earlier images this repository bundled, newest
-first: 1.7 at `387d29d` (sha256 `49be5865…`), the two probes above; 1.6 at `8acb4fc` (sha256 `4b4154af…`), the last of 1.6's in-place reissues
+first: 1.8 at `932021a` (sha256 `0343d53e…`), the three changes above; 1.7 at
+`387d29d` (sha256 `49be5865…`), the two probes above; 1.6 at `8acb4fc` (sha256 `4b4154af…`), the last of 1.6's in-place reissues
 (`f858890`, `29ed506f…`; `27bd4e0`, `4ec29214…`; `71e1e66`, `fc0002d0…`, 1.6 as
 first released), whose serial flow control is what this ROM still carries: RTS
 lowered around each byte sent, the input ring never lapping its reader, the IRQ

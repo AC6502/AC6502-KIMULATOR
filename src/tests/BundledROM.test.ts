@@ -23,10 +23,8 @@ const ROMS = [
   {
     name: 'BIOS.bin',
     bytes: 32768,
-    // AC6502-BIOS tag v1.8 (932021a429bf2c9cdc3a9cbd6a974bef9268e183), the 1.x line: 1.7's probes,
-    // plus a GOTO typed at the prompt that runs, the DS1501's Crystal Select bit cleared, and the
-    // serial mirror (off at boot, and with no video console on a KIM, nothing to mirror)
-    sha256: '0343d53e8f073cd515e67fbfd344641d1a5a35d5f903bbdd69564e97d4a3aa51',
+    // AC6502-BIOS tag v1.9 (382dd25dbd92e1cc79c9d9e15e874afe36e40c4d), the 1.x line: 1.8, plus four fixes
+    sha256: '0c33cdbf62e9d8d3455825692df7ff655789ee1717500b62d595c565dacc4195',
     // Guards against bundling a truncated or unrelated binary. The bundled ROM is the KIM's
     // stock BIOS, which is 1.x, so a 2.x ROM must fail here rather than ship. A 2.x ROM still
     // runs, as it does on a real KIM: give it with --rom.
