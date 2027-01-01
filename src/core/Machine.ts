@@ -73,8 +73,8 @@ export class Machine {
   io8!: IO
 
   /**
-   * PHI2, the CPU clock: 1 MHz, the family's standard, or 2 MHz, which the KIM
-   * Board is not cleared for (see `shared/clock.ts`). The app sets it from its
+   * PHI2, the CPU clock: 1 MHz, the family's standard, or 2 MHz (see
+   * `shared/clock.ts`). The app sets it from its
    * Settings, the CLI from `--freq`.
    *
    * It paces a realtime run and a snapshot records it, and cards receive PHI2

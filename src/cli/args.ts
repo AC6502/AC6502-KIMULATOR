@@ -310,8 +310,8 @@ export function parseSerialFraming(
 }
 
 /**
- * `--freq 1|2`, PHI2 in Hz: 1 MHz, the family's standard, or 2 MHz, which the
- * KIM Board is not cleared for (see `shared/clock.ts`). Anything else is
+ * `--freq 1|2`, PHI2 in Hz: 1 MHz, the family's standard, or 2 MHz (see
+ * `shared/clock.ts`). Anything else is
  * refused: there are only the two clocks.
  */
 export function parseFrequency(text: string, label = '--freq'): number {
